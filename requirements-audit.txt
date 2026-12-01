@@ -1,2 +1,2 @@
 # Audit the minimum supported runtime dependency, not CI/dev tooling.
-PyYAML==6.0.3
+PyYAML==6.0.4
