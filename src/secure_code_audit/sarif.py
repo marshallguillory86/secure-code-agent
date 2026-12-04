@@ -11,6 +11,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from secure_code_audit import __version__
+from secure_code_audit.capabilities import AXIS_PREFIX
 from secure_code_audit.findings import Category, Confidence, Finding, Severity
 from secure_code_audit.scanner_status import (
     COVERING_OUTCOMES,
@@ -183,7 +184,11 @@ def _suppressions(f: Finding, axis: str) -> list[dict] | None:
       about this" as exists;
     * and every test-tree and documentation finding, which the product
       itself reports as "not scored" and the work order files under §ACCEPT
-      with "do not patch these".
+      with "do not patch these";
+    * and every finding on a `declared: ` axis, which D28 makes a
+      suppression candidate for the same reason as the test tree. It was
+      missed here until 2026-12-04: 65 of maintainability-agent's 129 open
+      code-scanning alerts were findings it had declared.
 
     Auditing `maintainability-agent` produced 4,929 SARIF results of which
     **4,847 were test fixtures**. Uploaded to code scanning that is 4,847
@@ -213,6 +218,17 @@ def _suppressions(f: Finding, axis: str) -> list[dict] | None:
                 "justification": (
                     f"reported on the {axis} axis: outside the shipped source, "
                     f"not scored as code condition, and not a patch target"
+                ),
+            }
+        ]
+    if axis.startswith(AXIS_PREFIX):
+        return [
+            {
+                "kind": "external",
+                "justification": (
+                    f"reported on the {axis} axis: a capability the project "
+                    f"declared (D24, D28), not scored as code condition, and not "
+                    f"a patch target"
                 ),
             }
         ]

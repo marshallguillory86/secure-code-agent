@@ -5,6 +5,10 @@
 <div class="top"><div class="top-inner"><a class="brand" href="index.html">secure-code-agent docs</a><nav><a href="index.html#start-here">Start here</a><a href="index.html#product-and-intent">Product and intent</a><a href="index.html#security-and-standards">Security and standards</a><a href="index.html#scoring-and-calibration">Scoring and calibration</a><a href="index.html#decisions-and-architecture">Decisions and architecture</a><a href="index.html#work-orders-and-remediation">Work orders and remediation</a><a href="index.html#history">History</a><a href="index.html#agent-instructions">Agent instructions</a><a href="index.html#reference">Reference</a></nav></div></div>
 <div class="layout"><aside><p class="label">On this page</p><div class="toc">
 <ul>
+<li><a href="#unreleased">Unreleased</a><ul>
+<li><a href="#fixed-declared-findings-no-longer-reach-code-scanning-d28">Fixed — declared findings no longer reach code scanning (D28)</a></li>
+</ul>
+</li>
 <li><a href="#0134-2026-10-31">0.13.4 — 2026-10-31</a><ul>
 <li><a href="#docs">Docs</a></li>
 <li><a href="#project">Project</a></li>
@@ -195,6 +199,19 @@
 <main><div class="meta">History</div><h1>Changelog</h1><p>All notable changes to <code>secure-code-agent</code> are documented here. Format follows
 <a href="https://keepachangelog.com/">Keep a Changelog</a>. Semver pre-1.0 — config
 schema may evolve.</p>
+<h2 id="unreleased">Unreleased</h2>
+<h3 id="fixed-declared-findings-no-longer-reach-code-scanning-d28">Fixed — declared findings no longer reach code scanning (D28)</h3>
+<ul>
+<li>Defect, reported from <code>maintainability-agent</code>'s own code scanning: 65 of
+  its 129 open alerts were findings under a capability it had declared.
+  D28 made every <code>declared:</code> axis a suppression candidate, but
+  <code>sarif._suppressions</code> still checked only the test tree and documentation,
+  so those findings were written without a SARIF <code>suppressions</code> entry and
+  uploaded by <code>--code-scanning-sarif-output</code>.</li>
+<li><code>_suppressions</code> now marks every <code>declared:</code> axis, in the same form as the
+  test tree, so the code-scanning upload leaves them out. The record keeps
+  every result. A declared secret is still uploaded, as on any side axis.</li>
+</ul>
 <h2 id="0134-2026-10-31">0.13.4 — 2026-10-31</h2>
 <p><strong>The project's own pipeline, brought to standard.</strong> No change to what the
 tool reports; this release carries the README and pipeline work since 0.13.3

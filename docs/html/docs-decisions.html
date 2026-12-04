@@ -236,7 +236,7 @@ architecture belongs in <a href="docs-architecture.html"><code>architecture.md</
 <td>D28</td>
 <td>A declared capability's findings are not patch targets</td>
 <td>2026-09-20</td>
-<td>Accepted</td>
+<td>Accepted — <strong>extended 2026-12-04</strong> to SARIF suppressions</td>
 </tr>
 <tr>
 <td>D29</td>
@@ -1963,6 +1963,18 @@ parametrised one the day a fifth capability is declared — which is the shape
 that produced this defect; checking the axis <em>after</em> the rule and confidence
 tests sends a declared low-confidence finding to §REVIEW, where it still asks
 an agent to judge architecture the operator already settled.</p>
+<p><strong>Extended 2026-12-04 — the SARIF record and the code-scanning upload.</strong> D28
+reached triage and stopped short of <code>sarif._suppressions</code>, which kept its own
+hardcoded pair (<code>_SIDE_AXES</code>). So a declared finding left §FIX and still went
+out unsuppressed in <code>--sarif-output</code> and uploaded in
+<code>--code-scanning-sarif-output</code>: 65 of <code>maintainability-agent</code>'s 129 open
+code-scanning alerts were findings it had declared. <code>_suppressions</code> now marks
+every <code>declared:</code> axis with the same <code>external</code> suppression and justification
+style as the test tree, so the upload leaves it out (D22). The same exception
+holds: a declared finding in a category the gate escalates from any axis is
+still uploaded. Held by
+<code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py</code>, parametrised over
+every capability in <code>CAPABILITY_RULES</code>.</p>
 <h2 id="d29-an-untrusted-config-does-not-choose-a-scanners-command">D29 — An untrusted config does not choose a scanner's command</h2>
 <p><strong>Status:</strong> Accepted · 2026-10-02 · closes the argument half of threat-model T1
 · <strong>extended by <a href="#d32--the-audited-tree-does-not-grade-itself">D32</a></strong>, which covers what an in-tree config may claim about the <em>findings</em> rather than about the command</p>

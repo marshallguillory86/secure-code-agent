@@ -16,7 +16,8 @@ this project's action with SARIF upload gets the same.
 So the file uploaded to code scanning omits results that carry `suppressions`,
 while `--sarif-output` keeps writing every result with its suppression, as the
 record. The population is every reason `_suppressions` suppresses, derived from
-`sarif._SIDE_AXES`, plus an operator suppression and a live finding.
+`sarif._SIDE_AXES` and declared axes, plus an operator suppression and a live
+finding.
 
 **Omitting must not hide a finding the build fails on.** A secret on a side
 axis is marked suppressed in the record, and the gate still escalates it from
@@ -36,7 +37,10 @@ import sys
 from dataclasses import replace
 from pathlib import Path
 
+import pytest
+
 from secure_code_audit import sarif
+from secure_code_audit.capabilities import AXIS_PREFIX, CAPABILITY_RULES
 from secure_code_audit.findings import Category, Confidence, Finding, Severity
 from secure_code_audit.scoring import GATED_FROM_ANY_AXIS
 
@@ -98,6 +102,11 @@ def _population() -> tuple[list[Finding], dict[str, str], set[str]]:
             findings.append(_finding(name, category=category))
             axes[f"R-{name}"] = axis
             alerts.add(f"R-{name}")
+    for capability in sorted(CAPABILITY_RULES):
+        name = f"declared_{capability}"
+        axis = AXIS_PREFIX + capability
+        findings.append(_finding(name))
+        axes[f"R-{name}"] = axis
     return findings, axes, alerts
 
 
@@ -108,6 +117,7 @@ def _results(document: dict) -> list[dict]:
 def test_the_population_covers_every_reason_to_suppress():
     findings, axes, alerts = _population()
     assert sarif._SIDE_AXES and set(sarif._SIDE_AXES) <= set(axes.values())
+    assert {AXIS_PREFIX + capability for capability in CAPABILITY_RULES} <= set(axes.values())
     assert GATED_FROM_ANY_AXIS, "no escalated category; the exception would go untested"
     assert any(f.suppressed for f in findings)
     assert alerts < {f.rule_id for f in findings}
@@ -144,6 +154,38 @@ def test_a_secret_the_gate_fails_on_is_never_kept_from_code_scanning():
     for axis in sarif._SIDE_AXES:
         upload = sarif.emit([secret], None, lambda _f, axis=axis: axis, alerts_only=True)
         assert [r["ruleId"] for r in _results(upload)] == ["R-fixture_key"], axis
+
+
+@pytest.mark.parametrize("capability", sorted(CAPABILITY_RULES))
+def test_a_declared_axis_is_suppressed_and_omitted_from_code_scanning(capability):
+    axis = AXIS_PREFIX + capability
+    finding = _finding(f"declared_{capability}")
+
+    record = sarif.emit([finding], None, lambda _f: axis)
+    result = _results(record)[0]
+    assert result["suppressions"] == [
+        {
+            "kind": "external",
+            "justification": (
+                f"reported on the {axis} axis: a capability the project "
+                "declared (D24, D28), not scored as code condition, and not a "
+                "patch target"
+            ),
+        }
+    ]
+
+    upload = sarif.emit([finding], None, lambda _f: axis, alerts_only=True)
+    assert _results(upload) == []
+
+
+def test_a_declared_axis_secret_the_gate_fails_on_is_uploaded():
+    axis = AXIS_PREFIX + next(iter(CAPABILITY_RULES))
+    secret = _finding("declared_fixture_key", category=Category.SECRETS)
+
+    upload = sarif.emit([secret], None, lambda _f: axis, alerts_only=True)
+
+    assert [r["ruleId"] for r in _results(upload)] == ["R-declared_fixture_key"]
+    assert not _results(upload)[0].get("suppressions")
 
 
 def test_the_record_still_keeps_every_result():

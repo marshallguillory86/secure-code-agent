@@ -40,7 +40,7 @@ architecture belongs in [`architecture.md`](architecture.md); intent belongs in
 | D25 | A declared axis states its reason on the page, or it is not a disclosure | 2026-09-18 | Accepted |
 | D26 | This tool stands alone; feeding the sibling is an integration, not a purpose | 2026-09-18 | Accepted |
 | D27 | The work order is available as facts, not only as prose | 2026-09-19 | Accepted |
-| D28 | A declared capability's findings are not patch targets | 2026-09-20 | Accepted |
+| D28 | A declared capability's findings are not patch targets | 2026-09-20 | Accepted — **extended 2026-12-04** to SARIF suppressions |
 | D29 | An untrusted config does not choose a scanner's command | 2026-10-02 | Accepted |
 | D30 | An adapter judges its own tool's exit codes, and `_exec` judges none | 2026-10-02 | Accepted |
 | D31 | An overriding CWE decides the OWASP category derived from it | 2026-10-02 | Accepted |
@@ -1835,6 +1835,19 @@ parametrised one the day a fifth capability is declared — which is the shape
 that produced this defect; checking the axis *after* the rule and confidence
 tests sends a declared low-confidence finding to §REVIEW, where it still asks
 an agent to judge architecture the operator already settled.
+
+**Extended 2026-12-04 — the SARIF record and the code-scanning upload.** D28
+reached triage and stopped short of `sarif._suppressions`, which kept its own
+hardcoded pair (`_SIDE_AXES`). So a declared finding left §FIX and still went
+out unsuppressed in `--sarif-output` and uploaded in
+`--code-scanning-sarif-output`: 65 of `maintainability-agent`'s 129 open
+code-scanning alerts were findings it had declared. `_suppressions` now marks
+every `declared: ` axis with the same `external` suppression and justification
+style as the test tree, so the upload leaves it out (D22). The same exception
+holds: a declared finding in a category the gate escalates from any axis is
+still uploaded. Held by
+`tests/unit/test_code_scanning_sarif_raises_only_alerts.py`, parametrised over
+every capability in `CAPABILITY_RULES`.
 
 ## D29 — An untrusted config does not choose a scanner's command
 
