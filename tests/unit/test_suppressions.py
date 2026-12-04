@@ -16,6 +16,10 @@ from secure_code_audit.suppressions import (
     unused_findings,
 )
 
+#: A live expiry: within the 365-day limit and never in the past, so these
+#: fixtures do not rot on a calendar date (they did, on 2026-12-01).
+_SOON = (datetime.date.today() + datetime.timedelta(days=90)).isoformat()
+
 
 def _f(rule_id="B608", file_path=Path("a.py")):
     return Finding(
@@ -385,7 +389,7 @@ def test_a_suppression_that_matches_nothing_is_reported(tmp_path):
     """
     path, rules = _rule(
         tmp_path,
-        "- rule_id: B999\n  reason: covers a scanner we no longer run\n  expires: 2026-12-01\n",
+        f"- rule_id: B999\n  reason: covers a scanner we no longer run\n  expires: {_SOON}\n",
     )
 
     found = unused_findings(rules, [_f(rule_id="B608")], path)
@@ -403,7 +407,7 @@ def test_a_suppression_that_still_matches_is_not_reported(tmp_path):
     """
     path, rules = _rule(
         tmp_path,
-        "- rule_id: B608\n  reason: parameterized elsewhere\n  expires: 2026-12-01\n",
+        f"- rule_id: B608\n  reason: parameterized elsewhere\n  expires: {_SOON}\n",
     )
 
     assert unused_findings(rules, [_f(rule_id="B608")], path) == []
@@ -436,7 +440,7 @@ def test_an_unused_suppression_cannot_move_the_score(tmp_path):
     """
     path, rules = _rule(
         tmp_path,
-        "- rule_id: B999\n  reason: stale\n  expires: 2026-12-01\n",
+        f"- rule_id: B999\n  reason: stale\n  expires: {_SOON}\n",
     )
 
     found = unused_findings(rules, [], path)
@@ -456,7 +460,7 @@ def test_no_findings_at_all_still_reports_every_rule_as_unused(tmp_path):
     """
     path, rules = _rule(
         tmp_path,
-        "- rule_id: B608\n  reason: parameterized elsewhere\n  expires: 2026-12-01\n",
+        f"- rule_id: B608\n  reason: parameterized elsewhere\n  expires: {_SOON}\n",
     )
 
     assert len(unused_findings(rules, [], path)) == 1

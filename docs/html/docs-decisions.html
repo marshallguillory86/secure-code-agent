@@ -47,11 +47,13 @@
 <li><a href="#d36-translated-readmes-are-short-pages-not-full-translations">D36 — Translated READMEs are short pages, not full translations</a></li>
 <li><a href="#d37-a-pull-request-runs-each-test-once-the-python-matrix-runs-on-release-tags">D37 — A pull request runs each test once; the Python matrix runs on release tags</a></li>
 <li><a href="#d38-a-release-starts-from-a-version-bump-on-main-publishes-on-approval-then-tags">D38 — A release starts from a version bump on main, publishes on approval, then tags</a></li>
+<li><a href="#d39-a-new-feature-states-its-material-improvement-with-evidence-before-it-is-built">D39 — A new feature states its material improvement, with evidence, before it is built</a></li>
+<li><a href="#d40-no-new-language-support-without-a-compelling-case-put-to-the-product-owner-first">D40 — No new language support without a compelling case put to the product owner first</a></li>
 </ul>
 </div>
 </aside>
 <main><div class="meta">Decisions and architecture</div><h1>Decision register</h1><blockquote>
-<p>Status: <strong>v0.13.4 — 2026-10-31.</strong> The decision register. D1–D38.</p>
+<p>Status: <strong>v0.13.5 — 2026-12-04.</strong> The decision register. D1–D40.</p>
 </blockquote>
 <p>Product decisions that constrain the code, with the reasoning and the rejected
 alternatives. Modelled on <code>maintainability-agent</code>'s register, which exists
@@ -236,7 +238,7 @@ architecture belongs in <a href="docs-architecture.html"><code>architecture.md</
 <td>D28</td>
 <td>A declared capability's findings are not patch targets</td>
 <td>2026-09-20</td>
-<td>Accepted</td>
+<td>Accepted — <strong>extended 2026-12-04</strong> to SARIF suppressions</td>
 </tr>
 <tr>
 <td>D29</td>
@@ -279,6 +281,36 @@ architecture belongs in <a href="docs-architecture.html"><code>architecture.md</
 <td>Coverage names a language nothing read; depth is still open</td>
 <td>2026-10-05</td>
 <td>Accepted, with an open question</td>
+</tr>
+<tr>
+<td>D36</td>
+<td>Translated READMEs are short pages, not full translations</td>
+<td>2026-10-30</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>D37</td>
+<td>A pull request runs each test once; the Python matrix runs on release tags</td>
+<td>2026-10-31</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>D38</td>
+<td>A release starts from a version bump on main, publishes on approval, then tags</td>
+<td>2026-10-31</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>D39</td>
+<td>A new feature states its material improvement, with evidence, before it is built</td>
+<td>2026-12-04</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>D40</td>
+<td>No new language support without a compelling case put to the product owner first</td>
+<td>2026-12-04</td>
+<td>Accepted</td>
 </tr>
 </tbody>
 </table></div>
@@ -1963,6 +1995,18 @@ parametrised one the day a fifth capability is declared — which is the shape
 that produced this defect; checking the axis <em>after</em> the rule and confidence
 tests sends a declared low-confidence finding to §REVIEW, where it still asks
 an agent to judge architecture the operator already settled.</p>
+<p><strong>Extended 2026-12-04 — the SARIF record and the code-scanning upload.</strong> D28
+reached triage and stopped short of <code>sarif._suppressions</code>, which kept its own
+hardcoded pair (<code>_SIDE_AXES</code>). So a declared finding left §FIX and still went
+out unsuppressed in <code>--sarif-output</code> and uploaded in
+<code>--code-scanning-sarif-output</code>: 65 of <code>maintainability-agent</code>'s 129 open
+code-scanning alerts were findings it had declared. <code>_suppressions</code> now marks
+every <code>declared:</code> axis with the same <code>external</code> suppression and justification
+style as the test tree, so the upload leaves it out (D22). The same exception
+holds: a declared finding in a category the gate escalates from any axis is
+still uploaded. Held by
+<code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py</code>, parametrised over
+every capability in <code>CAPABILITY_RULES</code>.</p>
 <h2 id="d29-an-untrusted-config-does-not-choose-a-scanners-command">D29 — An untrusted config does not choose a scanner's command</h2>
 <p><strong>Status:</strong> Accepted · 2026-10-02 · closes the argument half of threat-model T1
 · <strong>extended by <a href="#d32--the-audited-tree-does-not-grade-itself">D32</a></strong>, which covers what an in-tree config may claim about the <em>findings</em> rather than about the command</p>
@@ -2563,5 +2607,50 @@ a ruleset bypass, so restricting creation would stop the release's own tag
 job. The way around it, a deploy key, is a stored credential this release
 exists to avoid. A stray tag cannot ship anyway: the build refuses a commit
 off <code>main</code>, and publishing waits for approval.</p>
+<h2 id="d39-a-new-feature-states-its-material-improvement-with-evidence-before-it-is-built">D39 — A new feature states its material improvement, with evidence, before it is built</h2>
+<p><strong>Status:</strong> Accepted · 2026-12-04 · applies to this repository and to
+<code>maintainability-agent</code></p>
+<p><strong>Context.</strong> The product owner's rule for both tools, 2026-12-04: <em>"all new
+features must materially improve MA / SCA"</em>. A feature that adds surface
+without changing what either tool catches, gets right, or costs its user is
+maintenance with no return, and every addition here is something the
+security pillar and the work order must then stay consistent with.</p>
+<p><strong>Decision.</strong> Before a new feature is built, it states the material
+improvement it makes, with evidence. The improvement is one of:</p>
+<ul>
+<li><strong>a real miss it catches</strong> — a vulnerability or condition the tool did not
+  report, shown on a real repository or a captured fixture;</li>
+<li><strong>a false result it removes</strong> — a finding, grade or gate outcome that was
+  wrong, shown with the run that produced it;</li>
+<li><strong>a user cost it cuts</strong> — time, noise or work the operator or the sibling
+  tool spends today, measured (for example, code-scanning alerts nobody
+  should act on).</li>
+</ul>
+<p>The statement and its evidence are written where the feature is proposed (its
+issue, pull request or decision entry) before the code, and a feature that
+cannot name one is not built.</p>
+<p><strong>Not affected: defect work.</strong> Fixing a defect restores what the tool already
+promises; it needs no case beyond the defect itself.</p>
+<p><strong>Rejected: judging the improvement after the feature ships.</strong> By then the
+cost is paid and the surface is permanent; the point is to decide before the
+work, on evidence, not to justify it afterwards.</p>
+<h2 id="d40-no-new-language-support-without-a-compelling-case-put-to-the-product-owner-first">D40 — No new language support without a compelling case put to the product owner first</h2>
+<p><strong>Status:</strong> Accepted · 2026-12-04 · applies to this repository and to
+<code>maintainability-agent</code></p>
+<p><strong>Context.</strong> The product owner's rule for both tools, 2026-12-04: <em>"not
+interested in new languages added at this time, unless you have a compelling
+case"</em>. Each language this tool reads carries a floor scanner, its coverage
+check (D12, D35), calibration, and the adapters and fixtures that hold them
+honest. Breadth added before depth is earned is cost without a measured
+return, which is also what D39 refuses.</p>
+<p><strong>Decision.</strong> No new language support is added to secure-code-agent or
+maintainability-agent unless a compelling case is put to the product owner
+first and accepted. The case names the users or repositories it serves and
+the evidence, in the terms of D39: a real miss it catches, a false result it
+removes, or a user cost it cuts.</p>
+<p><strong>Not affected:</strong> defect work in a language already supported, and the depth
+of an existing language's coverage.</p>
+<p><strong>Rejected: adding a language because a scanner for it is available.</strong> That
+a tool exists is not a case for it; the cost lands on every release after.</p>
 <footer>Rendered from <code>docs/decisions.md</code> in the secure-code-agent repository. The markdown is the source of truth.</footer>
 </main></div></body></html>

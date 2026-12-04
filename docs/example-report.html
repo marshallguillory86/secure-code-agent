@@ -59,21 +59,22 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <div class="top"><div class="top-inner"><a class="brand" href="index.html">secure-code-agent</a>
 <nav><a href="html/index.html">Documentation</a></nav></div></div>
 <main class="single"><div class="meta">Example report: secure-code-agent auditing its own repository</div>
-<h1>secure-code-agent report</h1><p>Generated: 2026-10-31T21:11:30Z  ·  agent v0.13.4</p>
+<h1>secure-code-agent report</h1><p>Generated: 2026-12-04T18:55:56Z  ·  agent v0.13.5</p>
 <h2>Summary</h2>
 <ul>
-<li><strong>Scanner coverage:</strong> COMPLETE</li>
-<li><strong>50 finding(s), none triaged — a starting position, not a grade</strong><ul>
+<li><strong>Scanner coverage:</strong> FAILED</li>
+<li><strong>49 finding(s), none triaged — a starting position, not a grade</strong><ul>
 <li>The number is in the JSON and the trend. It is not the first thing to say about a repository nobody has triaged yet.</li>
 </ul>
 </li>
 <li><strong>Gate:</strong> ❌ FAIL</li>
 <li><strong>Tripped gates:</strong><ul>
-<li><code>fail_on_severity</code> — 17 finding(s) at severity in ['critical', 'high']</li>
-<li><code>fail_on_new</code> — 50 finding(s), and no baseline exists yet — on a first run everything is new because there is nothing to compare against. Work the order, then re-run with --bump-baseline to accept what is left and gate on regressions from there.</li>
+<li><code>fail_on_severity</code> — 15 finding(s) at severity in ['critical', 'high']</li>
+<li><code>fail_on_new</code> — 49 finding(s), and no baseline exists yet — on a first run everything is new because there is nothing to compare against. Work the order, then re-run with --bump-baseline to accept what is left and gate on regressions from there.</li>
+<li><code>require_scanners</code> — required scanner 'pip_audit' did not complete: failed — pip-audit emitted no JSON for requirements-audit.txt</li>
 </ul>
 </li>
-<li><strong>LOC scanned:</strong> 16,695</li>
+<li><strong>LOC scanned:</strong> 16,711</li>
 </ul>
 <h2>Categories</h2>
 <div class="table-wrap"><table>
@@ -175,9 +176,9 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 </table></div>
 <h2>Test tree</h2>
 <ul>
-<li><strong>Lines:</strong> 17,084</li>
-<li><strong>Findings:</strong> 2329 — reported, not scored</li>
-<li><strong>By severity:</strong> high: 29, medium: 6, low: 2294</li>
+<li><strong>Lines:</strong> 17,120</li>
+<li><strong>Findings:</strong> 2334 — reported, not scored</li>
+<li><strong>By severity:</strong> high: 29, medium: 6, low: 2299</li>
 <li>Reported, not scored. A project graded on its test fixtures is graded on the wrong thing. Secrets found here are still gated when the configuration names the category, because nothing static separates a live credential from a test certificate.</li>
 </ul>
 <h2>Documentation</h2>
@@ -189,14 +190,14 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <h2>Dependencies</h2>
 <ul>
 <li><strong>Findings:</strong> 50 — reported and gated, not scored</li>
-<li><strong>By severity:</strong> high: 17, medium: 28, low: 5</li>
+<li><strong>By severity:</strong> high: 15, medium: 30, low: 4, informational: 1</li>
 <li>Reported and gated, but not scored as code condition. A CVE in a pinned dependency is fixed with a version bump; an injection flaw is fixed with a rewrite. Gates still apply, so a critical runtime CVE still fails a build.</li>
 </ul>
 <h2>Scanners</h2>
 <ul>
-<li>Coverage: <strong>COMPLETE</strong></li>
+<li>Coverage: <strong>FAILED</strong></li>
 <li>Required: builtin_rules, bandit, semgrep, pip_audit, osv_scanner, gitleaks, checkov, trivy, njsscan, rubocop</li>
-<li>Run: bandit, builtin_rules, gitleaks, njsscan, pip_audit, semgrep, checkov, osv_scanner, rubocop, trivy</li>
+<li>Run: bandit, builtin_rules, gitleaks, njsscan, semgrep, checkov, osv_scanner, rubocop, trivy</li>
 <li>Deferred (repository cadence, supplied by SARIF import): scorecard</li>
 </ul>
 <div class="table-wrap"><table>
@@ -220,7 +221,7 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <tr>
 <td><code>builtin_rules</code></td>
 <td><code>completed</code></td>
-<td>builtin/0.13.4</td>
+<td>builtin/0.13.5</td>
 <td><code>—</code></td>
 <td>—</td>
 </tr>
@@ -240,10 +241,10 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 </tr>
 <tr>
 <td><code>pip_audit</code></td>
-<td><code>completed</code></td>
+<td><code>failed</code></td>
 <td>pip-audit 2.10.1</td>
 <td><code>pip-audit</code></td>
-<td>mode=requirements; inputs=requirements-audit.txt; extra_args=--no-deps</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>semgrep</code></td>
@@ -255,7 +256,7 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <tr>
 <td><code>checkov</code></td>
 <td><code>completed</code></td>
-<td>3.4.0</td>
+<td>3.4.14</td>
 <td><code>checkov</code></td>
 <td>—</td>
 </tr>
@@ -742,62 +743,6 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <blockquote>
 <p>💡 <strong>Fix:</strong> Use SHA-256 or BLAKE2. For password hashing, use Argon2id (via argon2-cffi or passlib).</p>
 </blockquote>
-<h4><code>CVE-2026-111064</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-111066</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>GHSA-2g87-pp6c-29x5</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>GHSA-6q48-6c7w-9gw2</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
 <h4><code>CVE-2024-23342</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> high (medium confidence)</li>
@@ -826,7 +771,7 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <blockquote>
 <p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
 </blockquote>
-<h4><code>CVE-2026-114145</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<h4><code>CVE-2026-115563</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> high (medium confidence)</li>
 <li><strong>Category:</strong> <code>dependencies</code></li>
@@ -980,6 +925,34 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <blockquote>
 <p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
 </blockquote>
+<h4><code>CVE-2026-126190</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> high (medium confidence)</li>
+<li><strong>Category:</strong> <code>dependencies</code></li>
+<li><strong>Scanner:</strong> <code>trivy</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
+<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
+<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
+<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
+<li><strong>Location:</strong> <code>uv.lock:1</code></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
+</blockquote>
+<h4><code>CVE-2026-126191</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> high (medium confidence)</li>
+<li><strong>Category:</strong> <code>dependencies</code></li>
+<li><strong>Scanner:</strong> <code>trivy</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
+<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
+<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
+<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
+<li><strong>Location:</strong> <code>uv.lock:1</code></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
+</blockquote>
 <h3>Medium</h3>
 <h4><code>Security/MarshalLoad</code> — Avoid using <code>Marshal.load</code>. 🆕</h4>
 <ul>
@@ -1043,62 +1016,6 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 43         file_path=Path(&quot;/tmp/a.py&quot;),
 44         line_start=1,
 </code></pre>
-<h4><code>CVE-2026-111063</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-111065</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-111748</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-111750</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
 <h4><code>CVE-2026-55244</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> medium (medium confidence)</li>
@@ -1114,6 +1031,20 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
 </blockquote>
 <h4><code>GHSA-9w56-46f6-3qhx</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> medium (medium confidence)</li>
+<li><strong>Category:</strong> <code>dependencies</code></li>
+<li><strong>Scanner:</strong> <code>trivy</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
+<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
+<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
+<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
+<li><strong>Location:</strong> <code>uv.lock:1</code></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
+</blockquote>
+<h4><code>CVE-2026-112906</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> medium (medium confidence)</li>
 <li><strong>Category:</strong> <code>dependencies</code></li>
@@ -1183,6 +1114,20 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <blockquote>
 <p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
 </blockquote>
+<h4><code>CVE-2026-112914</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> medium (medium confidence)</li>
+<li><strong>Category:</strong> <code>dependencies</code></li>
+<li><strong>Scanner:</strong> <code>trivy</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
+<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
+<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
+<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
+<li><strong>Location:</strong> <code>uv.lock:1</code></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
+</blockquote>
 <h4><code>CVE-2026-112915</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> medium (medium confidence)</li>
@@ -1212,6 +1157,20 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
 </blockquote>
 <h4><code>CVE-2026-112935</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> medium (medium confidence)</li>
+<li><strong>Category:</strong> <code>dependencies</code></li>
+<li><strong>Scanner:</strong> <code>trivy</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
+<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
+<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
+<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
+<li><strong>Location:</strong> <code>uv.lock:1</code></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
+</blockquote>
+<h4><code>CVE-2026-112937</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> medium (medium confidence)</li>
 <li><strong>Category:</strong> <code>dependencies</code></li>
@@ -1310,6 +1269,20 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
 </blockquote>
 <h4><code>CVE-2026-114603</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> medium (medium confidence)</li>
+<li><strong>Category:</strong> <code>dependencies</code></li>
+<li><strong>Scanner:</strong> <code>trivy</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
+<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
+<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
+<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
+<li><strong>Location:</strong> <code>uv.lock:1</code></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
+</blockquote>
+<h4><code>CVE-2026-126360</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> medium (medium confidence)</li>
 <li><strong>Category:</strong> <code>dependencies</code></li>
@@ -1422,6 +1395,34 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
 </blockquote>
 <h4><code>CVE-2026-103001</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> medium (medium confidence)</li>
+<li><strong>Category:</strong> <code>dependencies</code></li>
+<li><strong>Scanner:</strong> <code>trivy</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
+<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
+<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
+<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
+<li><strong>Location:</strong> <code>uv.lock:1</code></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
+</blockquote>
+<h4><code>CVE-2026-126193</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> medium (medium confidence)</li>
+<li><strong>Category:</strong> <code>dependencies</code></li>
+<li><strong>Scanner:</strong> <code>trivy</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
+<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
+<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
+<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
+<li><strong>Location:</strong> <code>uv.lock:1</code></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
+</blockquote>
+<h4><code>CVE-2026-132276</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> medium (medium confidence)</li>
 <li><strong>Category:</strong> <code>dependencies</code></li>
@@ -8798,11 +8799,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
 <li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:34</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:35</code></li>
 </ul>
-<pre><code>33 import re
-34 import subprocess
-35 import sys
+<pre><code>34 import re
+35 import subprocess
+36 import sys
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8810,11 +8811,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:110</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:119</code></li>
 </ul>
-<pre><code>109     findings, axes, alerts = _population()
-110     assert sarif._SIDE_AXES and set(sarif._SIDE_AXES) &lt;= set(axes.values())
-111     assert GATED_FROM_ANY_AXIS, &quot;no escalated category; the exception would go untested&quot;
+<pre><code>118     findings, axes, alerts = _population()
+119     assert sarif._SIDE_AXES and set(sarif._SIDE_AXES) &lt;= set(axes.values())
+120     assert {AXIS_PREFIX + capability for capability in CAPABILITY_RULES} &lt;= set(axes.values())
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8822,11 +8823,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:111</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:120</code></li>
 </ul>
-<pre><code>110     assert sarif._SIDE_AXES and set(sarif._SIDE_AXES) &lt;= set(axes.values())
-111     assert GATED_FROM_ANY_AXIS, &quot;no escalated category; the exception would go untested&quot;
-112     assert any(f.suppressed for f in findings)
+<pre><code>119     assert sarif._SIDE_AXES and set(sarif._SIDE_AXES) &lt;= set(axes.values())
+120     assert {AXIS_PREFIX + capability for capability in CAPABILITY_RULES} &lt;= set(axes.values())
+121     assert GATED_FROM_ANY_AXIS, &quot;no escalated category; the exception would go untested&quot;
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8834,11 +8835,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:112</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:121</code></li>
 </ul>
-<pre><code>111     assert GATED_FROM_ANY_AXIS, &quot;no escalated category; the exception would go untested&quot;
-112     assert any(f.suppressed for f in findings)
-113     assert alerts &lt; {f.rule_id for f in findings}
+<pre><code>120     assert {AXIS_PREFIX + capability for capability in CAPABILITY_RULES} &lt;= set(axes.values())
+121     assert GATED_FROM_ANY_AXIS, &quot;no escalated category; the exception would go untested&quot;
+122     assert any(f.suppressed for f in findings)
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8846,11 +8847,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:113</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:122</code></li>
 </ul>
-<pre><code>112     assert any(f.suppressed for f in findings)
-113     assert alerts &lt; {f.rule_id for f in findings}
-114
+<pre><code>121     assert GATED_FROM_ANY_AXIS, &quot;no escalated category; the exception would go untested&quot;
+122     assert any(f.suppressed for f in findings)
+123     assert alerts &lt; {f.rule_id for f in findings}
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8858,11 +8859,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:126</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:123</code></li>
 </ul>
-<pre><code>125     suppressed = {r[&quot;ruleId&quot;] for r in _results(record) if r.get(&quot;suppressions&quot;)}
-126     assert suppressed - alerts, &quot;nothing was left out; the check would be vacuous&quot;
-127
+<pre><code>122     assert any(f.suppressed for f in findings)
+123     assert alerts &lt; {f.rule_id for f in findings}
+124
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8870,14 +8871,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:129-132</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:136</code></li>
 </ul>
-<pre><code>128     uploaded = {r[&quot;ruleId&quot;] for r in _results(upload)}
-129     assert uploaded == alerts, (
-130         f&quot;missing from code scanning: {sorted(alerts - uploaded)}; &quot;
-131         f&quot;alerting on what should not: {sorted(uploaded - alerts)}&quot;
-132     )
-133     assert not any(r.get(&quot;suppressions&quot;) for r in _results(upload))
+<pre><code>135     suppressed = {r[&quot;ruleId&quot;] for r in _results(record) if r.get(&quot;suppressions&quot;)}
+136     assert suppressed - alerts, &quot;nothing was left out; the check would be vacuous&quot;
+137
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8885,11 +8883,14 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:133</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:139-142</code></li>
 </ul>
-<pre><code>132     )
-133     assert not any(r.get(&quot;suppressions&quot;) for r in _results(upload))
-134     # A rule with no result left would still describe a check nobody reported.
+<pre><code>138     uploaded = {r[&quot;ruleId&quot;] for r in _results(upload)}
+139     assert uploaded == alerts, (
+140         f&quot;missing from code scanning: {sorted(alerts - uploaded)}; &quot;
+141         f&quot;alerting on what should not: {sorted(uploaded - alerts)}&quot;
+142     )
+143     assert not any(r.get(&quot;suppressions&quot;) for r in _results(upload))
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8897,11 +8898,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:135</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:143</code></li>
 </ul>
-<pre><code>134     # A rule with no result left would still describe a check nobody reported.
-135     assert {rule[&quot;id&quot;] for rule in upload[&quot;runs&quot;][0][&quot;tool&quot;][&quot;driver&quot;][&quot;rules&quot;]} == alerts
-136
+<pre><code>142     )
+143     assert not any(r.get(&quot;suppressions&quot;) for r in _results(upload))
+144     # A rule with no result left would still describe a check nobody reported.
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8909,11 +8910,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:146</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:145</code></li>
 </ul>
-<pre><code>145         upload = sarif.emit([secret], None, lambda _f, axis=axis: axis, alerts_only=True)
-146         assert [r[&quot;ruleId&quot;] for r in _results(upload)] == [&quot;R-fixture_key&quot;], axis
-147
+<pre><code>144     # A rule with no result left would still describe a check nobody reported.
+145     assert {rule[&quot;id&quot;] for rule in upload[&quot;runs&quot;][0][&quot;tool&quot;][&quot;driver&quot;][&quot;rules&quot;]} == alerts
+146
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8921,11 +8922,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:154</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:156</code></li>
 </ul>
-<pre><code>153 
-154     assert len(_results(record)) == len(findings)
-155
+<pre><code>155         upload = sarif.emit([secret], None, lambda _f, axis=axis: axis, alerts_only=True)
+156         assert [r[&quot;ruleId&quot;] for r in _results(upload)] == [&quot;R-fixture_key&quot;], axis
+157
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8933,42 +8934,68 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:164</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:166-175</code></li>
 </ul>
-<pre><code>163 
-164     assert upload[&quot;version&quot;] == &quot;2.1.0&quot; and _results(upload) == []
-165
+<pre><code>165     result = _results(record)[0]
+166     assert result[&quot;suppressions&quot;] == [
+167         {
+168             &quot;kind&quot;: &quot;external&quot;,
+169             &quot;justification&quot;: (
+170                 f&quot;reported on the {axis} axis: a capability the project &quot;
+171                 &quot;declared (D24, D28), not scored as code condition, and not a &quot;
+172                 &quot;patch target&quot;
+173             ),
+174         }
+175     ]
+176
 </code></pre>
-<h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> low (high confidence)</li>
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
-<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:187-205</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:178</code></li>
+</ul>
+<pre><code>177     upload = sarif.emit([finding], None, lambda _f: axis, alerts_only=True)
+178     assert _results(upload) == []
+179
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:187</code></li>
 </ul>
 <pre><code>186 
-187     result = subprocess.run(
-188         [
-189             sys.executable,
-190             &quot;-m&quot;,
-191             &quot;secure_code_audit.cli&quot;,
-192             str(tree),
-193             &quot;--only-scanners&quot;,
-194             &quot;bandit&quot;,
-195             &quot;--sarif-output&quot;,
-196             str(record),
-197             &quot;--code-scanning-sarif-output&quot;,
-198             str(upload),
-199         ],
-200         cwd=tmp_path,
-201         check=False,
-202         capture_output=True,
-203         text=True,
-204         timeout=120,
-205     )
-206     assert upload.exists(), result.stdout[-800:] + result.stderr[-800:]
+187     assert [r[&quot;ruleId&quot;] for r in _results(upload)] == [&quot;R-declared_fixture_key&quot;]
+188     assert not _results(upload)[0].get(&quot;suppressions&quot;)
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:188</code></li>
+</ul>
+<pre><code>187     assert [r[&quot;ruleId&quot;] for r in _results(upload)] == [&quot;R-declared_fixture_key&quot;]
+188     assert not _results(upload)[0].get(&quot;suppressions&quot;)
+189
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:196</code></li>
+</ul>
+<pre><code>195 
+196     assert len(_results(record)) == len(findings)
+197
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8978,69 +9005,9 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
 <li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:206</code></li>
 </ul>
-<pre><code>205     )
-206     assert upload.exists(), result.stdout[-800:] + result.stderr[-800:]
+<pre><code>205 
+206     assert upload[&quot;version&quot;] == &quot;2.1.0&quot; and _results(upload) == []
 207
-</code></pre>
-<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (high confidence)</li>
-<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
-<li><strong>Scanner:</strong> <code>bandit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:219</code></li>
-</ul>
-<pre><code>218     kept = located(record)
-219     assert (&quot;B101&quot;, &quot;tests/test_app.py&quot;, True) in kept, kept
-220     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
-</code></pre>
-<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (high confidence)</li>
-<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
-<li><strong>Scanner:</strong> <code>bandit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:220</code></li>
-</ul>
-<pre><code>219     assert (&quot;B101&quot;, &quot;tests/test_app.py&quot;, True) in kept, kept
-220     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
-221     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in kept, kept
-</code></pre>
-<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (high confidence)</li>
-<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
-<li><strong>Scanner:</strong> <code>bandit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:221</code></li>
-</ul>
-<pre><code>220     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
-221     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in kept, kept
-222
-</code></pre>
-<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (high confidence)</li>
-<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
-<li><strong>Scanner:</strong> <code>bandit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:224</code></li>
-</ul>
-<pre><code>223     sent = located(upload)
-224     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in sent, sent
-225     assert not {entry for entry in sent if entry[2] or entry[0] == &quot;B101&quot;}, sent
-</code></pre>
-<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (high confidence)</li>
-<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
-<li><strong>Scanner:</strong> <code>bandit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:225</code></li>
-</ul>
-<pre><code>224     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in sent, sent
-225     assert not {entry for entry in sent if entry[2] or entry[0] == &quot;B101&quot;}, sent
-226
 </code></pre>
 <h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
 <ul>
@@ -9049,26 +9016,29 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
 <li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:237-252</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:229-247</code></li>
 </ul>
-<pre><code>236 
-237     subprocess.run(
-238         [
-239             sys.executable,
-240             &quot;-m&quot;,
-241             &quot;secure_code_audit.cli&quot;,
-242             str(tree),
-243             &quot;--config&quot;,
-244             str(config),
-245             &quot;--only-scanners&quot;,
-246             &quot;bandit&quot;,
-247         ],
-248         cwd=tmp_path,
-249         check=False,
-250         capture_output=True,
-251         timeout=120,
-252     )
-253
+<pre><code>228 
+229     result = subprocess.run(
+230         [
+231             sys.executable,
+232             &quot;-m&quot;,
+233             &quot;secure_code_audit.cli&quot;,
+234             str(tree),
+235             &quot;--only-scanners&quot;,
+236             &quot;bandit&quot;,
+237             &quot;--sarif-output&quot;,
+238             str(record),
+239             &quot;--code-scanning-sarif-output&quot;,
+240             str(upload),
+241         ],
+242         cwd=tmp_path,
+243         check=False,
+244         capture_output=True,
+245         text=True,
+246         timeout=120,
+247     )
+248     assert upload.exists(), result.stdout[-800:] + result.stderr[-800:]
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9076,11 +9046,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:254</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:248</code></li>
 </ul>
-<pre><code>253 
-254     assert (tree / &quot;alerts.sarif&quot;).exists()
-255
+<pre><code>247     )
+248     assert upload.exists(), result.stdout[-800:] + result.stderr[-800:]
+249
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9088,11 +9058,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:285</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:261</code></li>
 </ul>
-<pre><code>284     steps = _upload_steps()
-285     assert {name for name, _ in steps} &gt;= {&quot;action.yml&quot;, &quot;ci.yml&quot;}, steps
-286     wrong = [(name, value) for name, value in steps if &quot;code-scanning&quot; not in value]
+<pre><code>260     kept = located(record)
+261     assert (&quot;B101&quot;, &quot;tests/test_app.py&quot;, True) in kept, kept
+262     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9100,11 +9070,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:287</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:262</code></li>
 </ul>
-<pre><code>286     wrong = [(name, value) for name, value in steps if &quot;code-scanning&quot; not in value]
-287     assert not wrong, f&quot;these upload the record, which GitHub turns into alerts wholesale: {wrong}&quot;
-288
+<pre><code>261     assert (&quot;B101&quot;, &quot;tests/test_app.py&quot;, True) in kept, kept
+262     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
+263     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in kept, kept
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9112,10 +9082,110 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:294</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:263</code></li>
 </ul>
-<pre><code>293     name = DEFAULT_OUTPUTS[&quot;code_scanning_sarif_path&quot;]
-294     assert f&quot;**/{name}&quot; in DEFAULT_EXCLUDES
+<pre><code>262     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
+263     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in kept, kept
+264
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:266</code></li>
+</ul>
+<pre><code>265     sent = located(upload)
+266     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in sent, sent
+267     assert not {entry for entry in sent if entry[2] or entry[0] == &quot;B101&quot;}, sent
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:267</code></li>
+</ul>
+<pre><code>266     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in sent, sent
+267     assert not {entry for entry in sent if entry[2] or entry[0] == &quot;B101&quot;}, sent
+268
+</code></pre>
+<h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
+<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:279-294</code></li>
+</ul>
+<pre><code>278 
+279     subprocess.run(
+280         [
+281             sys.executable,
+282             &quot;-m&quot;,
+283             &quot;secure_code_audit.cli&quot;,
+284             str(tree),
+285             &quot;--config&quot;,
+286             str(config),
+287             &quot;--only-scanners&quot;,
+288             &quot;bandit&quot;,
+289         ],
+290         cwd=tmp_path,
+291         check=False,
+292         capture_output=True,
+293         timeout=120,
+294     )
+295
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:296</code></li>
+</ul>
+<pre><code>295 
+296     assert (tree / &quot;alerts.sarif&quot;).exists()
+297
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:327</code></li>
+</ul>
+<pre><code>326     steps = _upload_steps()
+327     assert {name for name, _ in steps} &gt;= {&quot;action.yml&quot;, &quot;ci.yml&quot;}, steps
+328     wrong = [(name, value) for name, value in steps if &quot;code-scanning&quot; not in value]
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:329</code></li>
+</ul>
+<pre><code>328     wrong = [(name, value) for name, value in steps if &quot;code-scanning&quot; not in value]
+329     assert not wrong, f&quot;these upload the record, which GitHub turns into alerts wholesale: {wrong}&quot;
+330
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:336</code></li>
+</ul>
+<pre><code>335     name = DEFAULT_OUTPUTS[&quot;code_scanning_sarif_path&quot;]
+336     assert f&quot;**/{name}&quot; in DEFAULT_EXCLUDES
 </code></pre>
 <h4><code>B404</code> — Consider possible security implications associated with the subprocess module. 🆕</h4>
 <ul>
@@ -25822,11 +25892,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:46</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:50</code></li>
 </ul>
-<pre><code>45     rules, errors = load(tmp_path / &quot;missing.yaml&quot;)
-46     assert rules == []
-47     assert errors == []
+<pre><code>49     rules, errors = load(tmp_path / &quot;missing.yaml&quot;)
+50     assert rules == []
+51     assert errors == []
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25834,11 +25904,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:47</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:51</code></li>
 </ul>
-<pre><code>46     assert rules == []
-47     assert errors == []
-48
+<pre><code>50     assert rules == []
+51     assert errors == []
+52
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25846,11 +25916,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:54</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:58</code></li>
 </ul>
-<pre><code>53     _, errors = load(p)
-54     assert errors
-55     assert any(&quot;reason&quot; in e for e in errors)
+<pre><code>57     _, errors = load(p)
+58     assert errors
+59     assert any(&quot;reason&quot; in e for e in errors)
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25858,11 +25928,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:55</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:59</code></li>
 </ul>
-<pre><code>54     assert errors
-55     assert any(&quot;reason&quot; in e for e in errors)
-56
+<pre><code>58     assert errors
+59     assert any(&quot;reason&quot; in e for e in errors)
+60
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25870,11 +25940,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:62</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:66</code></li>
 </ul>
-<pre><code>61     _, errors = load(p)
-62     assert errors
-63     assert any(&quot;expires&quot; in e for e in errors)
+<pre><code>65     _, errors = load(p)
+66     assert errors
+67     assert any(&quot;expires&quot; in e for e in errors)
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25882,11 +25952,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:63</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:67</code></li>
 </ul>
-<pre><code>62     assert errors
-63     assert any(&quot;expires&quot; in e for e in errors)
-64
+<pre><code>66     assert errors
+67     assert any(&quot;expires&quot; in e for e in errors)
+68
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25894,11 +25964,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:71</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:75</code></li>
 </ul>
-<pre><code>70     _, errors = load(p)
-71     assert errors
-72     assert any(&quot;days&quot; in e for e in errors)
+<pre><code>74     _, errors = load(p)
+75     assert errors
+76     assert any(&quot;days&quot; in e for e in errors)
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25906,11 +25976,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:72</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:76</code></li>
 </ul>
-<pre><code>71     assert errors
-72     assert any(&quot;days&quot; in e for e in errors)
-73
+<pre><code>75     assert errors
+76     assert any(&quot;days&quot; in e for e in errors)
+77
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25918,11 +25988,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:92</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:96</code></li>
 </ul>
-<pre><code>91 
-92     assert rules == []
-93     assert any(&quot;requires `file` or `paths`&quot; in e for e in errors), errors
+<pre><code>95 
+96     assert rules == []
+97     assert any(&quot;requires `file` or `paths`&quot; in e for e in errors), errors
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25930,11 +26000,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:93</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:97</code></li>
 </ul>
-<pre><code>92     assert rules == []
-93     assert any(&quot;requires `file` or `paths`&quot; in e for e in errors), errors
-94
+<pre><code>96     assert rules == []
+97     assert any(&quot;requires `file` or `paths`&quot; in e for e in errors), errors
+98
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25942,11 +26012,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:101</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:105</code></li>
 </ul>
-<pre><code>100     rules, errors = load(p)
-101     assert not errors
-102     out = apply([_f()], rules)
+<pre><code>104     rules, errors = load(p)
+105     assert not errors
+106     out = apply([_f()], rules)
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25954,11 +26024,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:103</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:107</code></li>
 </ul>
-<pre><code>102     out = apply([_f()], rules)
-103     assert out[0].suppressed is True
-104     assert &quot;known&quot; in out[0].suppression_note
+<pre><code>106     out = apply([_f()], rules)
+107     assert out[0].suppressed is True
+108     assert &quot;known&quot; in out[0].suppression_note
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25966,11 +26036,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:104</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:108</code></li>
 </ul>
-<pre><code>103     assert out[0].suppressed is True
-104     assert &quot;known&quot; in out[0].suppression_note
-105
+<pre><code>107     assert out[0].suppressed is True
+108     assert &quot;known&quot; in out[0].suppression_note
+109
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25978,11 +26048,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:113</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:117</code></li>
 </ul>
-<pre><code>112     out = apply([_f()], rules)
-113     assert out[0].suppressed is False
-114
+<pre><code>116     out = apply([_f()], rules)
+117     assert out[0].suppressed is False
+118
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -25990,11 +26060,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:122</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:126</code></li>
 </ul>
-<pre><code>121     expired = expired_findings(rules, p)
-122     assert len(expired) == 1
-123     assert expired[0].severity is Severity.CRITICAL
+<pre><code>125     expired = expired_findings(rules, p)
+126     assert len(expired) == 1
+127     assert expired[0].severity is Severity.CRITICAL
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26002,11 +26072,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:123</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:127</code></li>
 </ul>
-<pre><code>122     assert len(expired) == 1
-123     assert expired[0].severity is Severity.CRITICAL
-124
+<pre><code>126     assert len(expired) == 1
+127     assert expired[0].severity is Severity.CRITICAL
+128
 </code></pre>
 <h4><code>B607</code> — Starting a process with a partial executable path 🆕</h4>
 <ul>
@@ -26015,13 +26085,13 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
 <li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:140-142</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:144-146</code></li>
 </ul>
-<pre><code>139     # rather than the scan target.
-140     subprocess.run(
-141         [&quot;git&quot;, &quot;init&quot;, &quot;-q&quot;, &quot;.&quot;], cwd=tmp_path, check=True, capture_output=True, timeout=120
-142     )
-143     (tmp_path / &quot;a.py&quot;).write_text(&quot;def f():\n    return 1\n&quot;, encoding=&quot;utf-8&quot;)
+<pre><code>143     # rather than the scan target.
+144     subprocess.run(
+145         [&quot;git&quot;, &quot;init&quot;, &quot;-q&quot;, &quot;.&quot;], cwd=tmp_path, check=True, capture_output=True, timeout=120
+146     )
+147     (tmp_path / &quot;a.py&quot;).write_text(&quot;def f():\n    return 1\n&quot;, encoding=&quot;utf-8&quot;)
 </code></pre>
 <h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
 <ul>
@@ -26030,13 +26100,13 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
 <li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:140-142</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:144-146</code></li>
 </ul>
-<pre><code>139     # rather than the scan target.
-140     subprocess.run(
-141         [&quot;git&quot;, &quot;init&quot;, &quot;-q&quot;, &quot;.&quot;], cwd=tmp_path, check=True, capture_output=True, timeout=120
-142     )
-143     (tmp_path / &quot;a.py&quot;).write_text(&quot;def f():\n    return 1\n&quot;, encoding=&quot;utf-8&quot;)
+<pre><code>143     # rather than the scan target.
+144     subprocess.run(
+145         [&quot;git&quot;, &quot;init&quot;, &quot;-q&quot;, &quot;.&quot;], cwd=tmp_path, check=True, capture_output=True, timeout=120
+146     )
+147     (tmp_path / &quot;a.py&quot;).write_text(&quot;def f():\n    return 1\n&quot;, encoding=&quot;utf-8&quot;)
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26044,11 +26114,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:148</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:152</code></li>
 </ul>
-<pre><code>147 
-148     assert code == 1
-149     assert &quot;could not be applied&quot; in capsys.readouterr().err
+<pre><code>151 
+152     assert code == 1
+153     assert &quot;could not be applied&quot; in capsys.readouterr().err
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26056,11 +26126,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:149</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:153</code></li>
 </ul>
-<pre><code>148     assert code == 1
-149     assert &quot;could not be applied&quot; in capsys.readouterr().err
-150
+<pre><code>152     assert code == 1
+153     assert &quot;could not be applied&quot; in capsys.readouterr().err
+154
 </code></pre>
 <h4><code>B607</code> — Starting a process with a partial executable path 🆕</h4>
 <ul>
@@ -26069,13 +26139,13 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
 <li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:156-158</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:160-162</code></li>
 </ul>
-<pre><code>155 
-156     subprocess.run(
-157         [&quot;git&quot;, &quot;init&quot;, &quot;-q&quot;, &quot;.&quot;], cwd=tmp_path, check=True, capture_output=True, timeout=120
-158     )
-159     (tmp_path / &quot;a.py&quot;).write_text(&quot;def f():\n    return 1\n&quot;, encoding=&quot;utf-8&quot;)
+<pre><code>159 
+160     subprocess.run(
+161         [&quot;git&quot;, &quot;init&quot;, &quot;-q&quot;, &quot;.&quot;], cwd=tmp_path, check=True, capture_output=True, timeout=120
+162     )
+163     (tmp_path / &quot;a.py&quot;).write_text(&quot;def f():\n    return 1\n&quot;, encoding=&quot;utf-8&quot;)
 </code></pre>
 <h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
 <ul>
@@ -26084,13 +26154,13 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
 <li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:156-158</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:160-162</code></li>
 </ul>
-<pre><code>155 
-156     subprocess.run(
-157         [&quot;git&quot;, &quot;init&quot;, &quot;-q&quot;, &quot;.&quot;], cwd=tmp_path, check=True, capture_output=True, timeout=120
-158     )
-159     (tmp_path / &quot;a.py&quot;).write_text(&quot;def f():\n    return 1\n&quot;, encoding=&quot;utf-8&quot;)
+<pre><code>159 
+160     subprocess.run(
+161         [&quot;git&quot;, &quot;init&quot;, &quot;-q&quot;, &quot;.&quot;], cwd=tmp_path, check=True, capture_output=True, timeout=120
+162     )
+163     (tmp_path / &quot;a.py&quot;).write_text(&quot;def f():\n    return 1\n&quot;, encoding=&quot;utf-8&quot;)
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26098,11 +26168,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:161</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:165</code></li>
 </ul>
-<pre><code>160 
-161     assert main([str(tmp_path), &quot;--json-output&quot;, str(tmp_path / &quot;out.json&quot;)]) == 0
-162
+<pre><code>164 
+165     assert main([str(tmp_path), &quot;--json-output&quot;, str(tmp_path / &quot;out.json&quot;)]) == 0
+166
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26110,11 +26180,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:198</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:202</code></li>
 </ul>
-<pre><code>197     first, second = _gitleaks_findings(18, 999)
-198     assert first.fingerprint == second.fingerprint
-199     assert first.line_start != second.line_start
+<pre><code>201     first, second = _gitleaks_findings(18, 999)
+202     assert first.fingerprint == second.fingerprint
+203     assert first.line_start != second.line_start
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26122,11 +26192,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:199</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:203</code></li>
 </ul>
-<pre><code>198     assert first.fingerprint == second.fingerprint
-199     assert first.line_start != second.line_start
-200
+<pre><code>202     assert first.fingerprint == second.fingerprint
+203     assert first.line_start != second.line_start
+204
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26134,11 +26204,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:216</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:220</code></li>
 </ul>
-<pre><code>215     )
-216     assert rule.matches(first) is True
-217     assert rule.matches(second) is False
+<pre><code>219     )
+220     assert rule.matches(first) is True
+221     assert rule.matches(second) is False
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26146,11 +26216,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:217</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:221</code></li>
 </ul>
-<pre><code>216     assert rule.matches(first) is True
-217     assert rule.matches(second) is False
-218
+<pre><code>220     assert rule.matches(first) is True
+221     assert rule.matches(second) is False
+222
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26158,11 +26228,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:235</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:239</code></li>
 </ul>
-<pre><code>234     )
-235     assert rule.matches(second) is True
-236
+<pre><code>238     )
+239     assert rule.matches(second) is True
+240
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26170,11 +26240,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:271</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:275</code></li>
 </ul>
-<pre><code>270     rules, errors = _load_entry(tmp_path, extra)
-271     assert rules == [], f&quot;{extra!r} produced a usable rule&quot;
-272     assert errors, f&quot;{extra!r} was silently accepted&quot;
+<pre><code>274     rules, errors = _load_entry(tmp_path, extra)
+275     assert rules == [], f&quot;{extra!r} produced a usable rule&quot;
+276     assert errors, f&quot;{extra!r} was silently accepted&quot;
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26182,11 +26252,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:272</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:276</code></li>
 </ul>
-<pre><code>271     assert rules == [], f&quot;{extra!r} produced a usable rule&quot;
-272     assert errors, f&quot;{extra!r} was silently accepted&quot;
-273
+<pre><code>275     assert rules == [], f&quot;{extra!r} produced a usable rule&quot;
+276     assert errors, f&quot;{extra!r} was silently accepted&quot;
+277
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26194,11 +26264,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:277</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:281</code></li>
 </ul>
-<pre><code>276     rules, errors = _load_entry(tmp_path, &quot;fingerprint: 0aaa689f8a967d8c\n  line: 18&quot;)
-277     assert errors == []
-278     assert rules[0].fingerprint == &quot;0aaa689f8a967d8c&quot; and rules[0].line == 18
+<pre><code>280     rules, errors = _load_entry(tmp_path, &quot;fingerprint: 0aaa689f8a967d8c\n  line: 18&quot;)
+281     assert errors == []
+282     assert rules[0].fingerprint == &quot;0aaa689f8a967d8c&quot; and rules[0].line == 18
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26206,11 +26276,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:278</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:282</code></li>
 </ul>
-<pre><code>277     assert errors == []
-278     assert rules[0].fingerprint == &quot;0aaa689f8a967d8c&quot; and rules[0].line == 18
-279
+<pre><code>281     assert errors == []
+282     assert rules[0].fingerprint == &quot;0aaa689f8a967d8c&quot; and rules[0].line == 18
+283
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26218,11 +26288,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:311</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:315</code></li>
 </ul>
-<pre><code>310 
-311     assert rules == []
-312     assert any(message in e for e in errors), errors
+<pre><code>314 
+315     assert rules == []
+316     assert any(message in e for e in errors), errors
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26230,11 +26300,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:312</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:316</code></li>
 </ul>
-<pre><code>311     assert rules == []
-312     assert any(message in e for e in errors), errors
-313
+<pre><code>315     assert rules == []
+316     assert any(message in e for e in errors), errors
+317
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26242,11 +26312,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:340</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:344</code></li>
 </ul>
-<pre><code>339 
-340     assert rules == []
-341     assert any(str(path) in e for e in errors), errors
+<pre><code>343 
+344     assert rules == []
+345     assert any(str(path) in e for e in errors), errors
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26254,11 +26324,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:341</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:345</code></li>
 </ul>
-<pre><code>340     assert rules == []
-341     assert any(str(path) in e for e in errors), errors
-342
+<pre><code>344     assert rules == []
+345     assert any(str(path) in e for e in errors), errors
+346
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26266,11 +26336,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:358</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:362</code></li>
 </ul>
-<pre><code>357 
-358     assert rules == []
-359     assert any(&quot;pyyaml not installed&quot; in e for e in errors), errors
+<pre><code>361 
+362     assert rules == []
+363     assert any(&quot;pyyaml not installed&quot; in e for e in errors), errors
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26278,11 +26348,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:359</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:363</code></li>
 </ul>
-<pre><code>358     assert rules == []
-359     assert any(&quot;pyyaml not installed&quot; in e for e in errors), errors
-360
+<pre><code>362     assert rules == []
+363     assert any(&quot;pyyaml not installed&quot; in e for e in errors), errors
+364
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26290,11 +26360,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:367</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:371</code></li>
 </ul>
-<pre><code>366     rules, errors = load(path)
-367     assert errors == [], errors
-368     assert len(rules) == 1
+<pre><code>370     rules, errors = load(path)
+371     assert errors == [], errors
+372     assert len(rules) == 1
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26302,11 +26372,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:368</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:372</code></li>
 </ul>
-<pre><code>367     assert errors == [], errors
-368     assert len(rules) == 1
-369     return path, rules
+<pre><code>371     assert errors == [], errors
+372     assert len(rules) == 1
+373     return path, rules
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26314,11 +26384,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:393</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:397</code></li>
 </ul>
-<pre><code>392 
-393     assert len(found) == 1
-394     assert &quot;B999&quot; in found[0].message
+<pre><code>396 
+397     assert len(found) == 1
+398     assert &quot;B999&quot; in found[0].message
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26326,11 +26396,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:394</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:398</code></li>
 </ul>
-<pre><code>393     assert len(found) == 1
-394     assert &quot;B999&quot; in found[0].message
-395     assert found[0].rule_id == &quot;suppressions.unused.B999&quot;
+<pre><code>397     assert len(found) == 1
+398     assert &quot;B999&quot; in found[0].message
+399     assert found[0].rule_id == &quot;suppressions.unused.B999&quot;
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26338,11 +26408,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:395</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:399</code></li>
 </ul>
-<pre><code>394     assert &quot;B999&quot; in found[0].message
-395     assert found[0].rule_id == &quot;suppressions.unused.B999&quot;
-396
+<pre><code>398     assert &quot;B999&quot; in found[0].message
+399     assert found[0].rule_id == &quot;suppressions.unused.B999&quot;
+400
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26350,11 +26420,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:409</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:413</code></li>
 </ul>
-<pre><code>408 
-409     assert unused_findings(rules, [_f(rule_id=&quot;B608&quot;)], path) == []
-410
+<pre><code>412 
+413     assert unused_findings(rules, [_f(rule_id=&quot;B608&quot;)], path) == []
+414
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26362,11 +26432,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:425</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:429</code></li>
 </ul>
-<pre><code>424 
-425     assert rules[0].expired
-426     assert expired_findings(rules, path) != []
+<pre><code>428 
+429     assert rules[0].expired
+430     assert expired_findings(rules, path) != []
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26374,11 +26444,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:426</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:430</code></li>
 </ul>
-<pre><code>425     assert rules[0].expired
-426     assert expired_findings(rules, path) != []
-427     assert unused_findings(rules, [_f(rule_id=&quot;B608&quot;)], path) == []
+<pre><code>429     assert rules[0].expired
+430     assert expired_findings(rules, path) != []
+431     assert unused_findings(rules, [_f(rule_id=&quot;B608&quot;)], path) == []
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26386,11 +26456,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:427</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:431</code></li>
 </ul>
-<pre><code>426     assert expired_findings(rules, path) != []
-427     assert unused_findings(rules, [_f(rule_id=&quot;B608&quot;)], path) == []
-428
+<pre><code>430     assert expired_findings(rules, path) != []
+431     assert unused_findings(rules, [_f(rule_id=&quot;B608&quot;)], path) == []
+432
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26398,11 +26468,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:444</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:448</code></li>
 </ul>
-<pre><code>443 
-444     assert found[0].severity is Severity.INFORMATIONAL
-445     assert SEVERITY_WEIGHT[found[0].severity] == 0.0
+<pre><code>447 
+448     assert found[0].severity is Severity.INFORMATIONAL
+449     assert SEVERITY_WEIGHT[found[0].severity] == 0.0
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26410,11 +26480,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:445</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:449</code></li>
 </ul>
-<pre><code>444     assert found[0].severity is Severity.INFORMATIONAL
-445     assert SEVERITY_WEIGHT[found[0].severity] == 0.0
-446     assert found[0].category is Category.POLICY_DOCS
+<pre><code>448     assert found[0].severity is Severity.INFORMATIONAL
+449     assert SEVERITY_WEIGHT[found[0].severity] == 0.0
+450     assert found[0].category is Category.POLICY_DOCS
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26422,11 +26492,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:446</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:450</code></li>
 </ul>
-<pre><code>445     assert SEVERITY_WEIGHT[found[0].severity] == 0.0
-446     assert found[0].category is Category.POLICY_DOCS
-447
+<pre><code>449     assert SEVERITY_WEIGHT[found[0].severity] == 0.0
+450     assert found[0].category is Category.POLICY_DOCS
+451
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -26434,10 +26504,10 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:462</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suppressions.py:466</code></li>
 </ul>
-<pre><code>461 
-462     assert len(unused_findings(rules, [], path)) == 1
+<pre><code>465 
+466     assert len(unused_findings(rules, [], path)) == 1
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -30015,20 +30085,6 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <pre><code>154     assert len(order.split(&quot;\n&quot;)) &gt; 40, &quot;the work order is suspiciously empty&quot;
 155     assert &quot;§FIX&quot; in order
 </code></pre>
-<h4><code>CVE-2026-111749</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
 <h4><code>CVE-2026-112907</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> low (medium confidence)</li>
@@ -30071,7 +30127,7 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <blockquote>
 <p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
 </blockquote>
-<h4><code>GHSA-xmj3-9gf7-h52w</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
+<h4><code>CVE-2026-112941</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> low (medium confidence)</li>
 <li><strong>Category:</strong> <code>dependencies</code></li>
@@ -30086,6 +30142,20 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
 </blockquote>
 <h3>Informational</h3>
+<h4><code>pip_audit.tool_error</code> — Known-vulnerable dependency in pinned set. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> informational (high confidence)</li>
+<li><strong>Category:</strong> <code>dependencies</code></li>
+<li><strong>Scanner:</strong> <code>pip_audit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
+<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
+<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
+<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
+<li><strong>Location:</strong> <code>.:0</code></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Fix:</strong> Bump to the fixed version per the advisory. If no fix exists, document the residual risk in <code>.scignore.yaml</code> with an expires date.</p>
+</blockquote>
 <h4><code>suppressions.unused.gitleaks.curl-auth-user</code> — Suppression with no subject. 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> informational (high confidence)</li>

@@ -1,6 +1,6 @@
 # Decision register
 
-> Status: **v0.13.4 — 2026-10-31.** The decision register. D1–D38.
+> Status: **v0.13.5 — 2026-12-04.** The decision register. D1–D40.
 
 Product decisions that constrain the code, with the reasoning and the rejected
 alternatives. Modelled on `maintainability-agent`'s register, which exists
@@ -40,7 +40,7 @@ architecture belongs in [`architecture.md`](architecture.md); intent belongs in
 | D25 | A declared axis states its reason on the page, or it is not a disclosure | 2026-09-18 | Accepted |
 | D26 | This tool stands alone; feeding the sibling is an integration, not a purpose | 2026-09-18 | Accepted |
 | D27 | The work order is available as facts, not only as prose | 2026-09-19 | Accepted |
-| D28 | A declared capability's findings are not patch targets | 2026-09-20 | Accepted |
+| D28 | A declared capability's findings are not patch targets | 2026-09-20 | Accepted — **extended 2026-12-04** to SARIF suppressions |
 | D29 | An untrusted config does not choose a scanner's command | 2026-10-02 | Accepted |
 | D30 | An adapter judges its own tool's exit codes, and `_exec` judges none | 2026-10-02 | Accepted |
 | D31 | An overriding CWE decides the OWASP category derived from it | 2026-10-02 | Accepted |
@@ -48,6 +48,11 @@ architecture belongs in [`architecture.md`](architecture.md); intent belongs in
 | D33 | A run that scanned nothing is ungraded, not perfect | 2026-10-04 | Accepted |
 | D34 | An adapter declares whether it honours `exclude_patterns` | 2026-10-04 | Accepted |
 | D35 | Coverage names a language nothing read; depth is still open | 2026-10-05 | Accepted, with an open question |
+| D36 | Translated READMEs are short pages, not full translations | 2026-10-30 | Accepted |
+| D37 | A pull request runs each test once; the Python matrix runs on release tags | 2026-10-31 | Accepted |
+| D38 | A release starts from a version bump on main, publishes on approval, then tags | 2026-10-31 | Accepted |
+| D39 | A new feature states its material improvement, with evidence, before it is built | 2026-12-04 | Accepted |
+| D40 | No new language support without a compelling case put to the product owner first | 2026-12-04 | Accepted |
 
 ---
 
@@ -1836,6 +1841,19 @@ that produced this defect; checking the axis *after* the rule and confidence
 tests sends a declared low-confidence finding to §REVIEW, where it still asks
 an agent to judge architecture the operator already settled.
 
+**Extended 2026-12-04 — the SARIF record and the code-scanning upload.** D28
+reached triage and stopped short of `sarif._suppressions`, which kept its own
+hardcoded pair (`_SIDE_AXES`). So a declared finding left §FIX and still went
+out unsuppressed in `--sarif-output` and uploaded in
+`--code-scanning-sarif-output`: 65 of `maintainability-agent`'s 129 open
+code-scanning alerts were findings it had declared. `_suppressions` now marks
+every `declared: ` axis with the same `external` suppression and justification
+style as the test tree, so the upload leaves it out (D22). The same exception
+holds: a declared finding in a category the gate escalates from any axis is
+still uploaded. Held by
+`tests/unit/test_code_scanning_sarif_raises_only_alerts.py`, parametrised over
+every capability in `CAPABILITY_RULES`.
+
 ## D29 — An untrusted config does not choose a scanner's command
 
 **Status:** Accepted · 2026-10-02 · closes the argument half of threat-model T1
@@ -2482,3 +2500,60 @@ a ruleset bypass, so restricting creation would stop the release's own tag
 job. The way around it, a deploy key, is a stored credential this release
 exists to avoid. A stray tag cannot ship anyway: the build refuses a commit
 off `main`, and publishing waits for approval.
+
+## D39 — A new feature states its material improvement, with evidence, before it is built
+
+**Status:** Accepted · 2026-12-04 · applies to this repository and to
+`maintainability-agent`
+
+**Context.** The product owner's rule for both tools, 2026-12-04: *"all new
+features must materially improve MA / SCA"*. A feature that adds surface
+without changing what either tool catches, gets right, or costs its user is
+maintenance with no return, and every addition here is something the
+security pillar and the work order must then stay consistent with.
+
+**Decision.** Before a new feature is built, it states the material
+improvement it makes, with evidence. The improvement is one of:
+
+- **a real miss it catches** — a vulnerability or condition the tool did not
+  report, shown on a real repository or a captured fixture;
+- **a false result it removes** — a finding, grade or gate outcome that was
+  wrong, shown with the run that produced it;
+- **a user cost it cuts** — time, noise or work the operator or the sibling
+  tool spends today, measured (for example, code-scanning alerts nobody
+  should act on).
+
+The statement and its evidence are written where the feature is proposed (its
+issue, pull request or decision entry) before the code, and a feature that
+cannot name one is not built.
+
+**Not affected: defect work.** Fixing a defect restores what the tool already
+promises; it needs no case beyond the defect itself.
+
+**Rejected: judging the improvement after the feature ships.** By then the
+cost is paid and the surface is permanent; the point is to decide before the
+work, on evidence, not to justify it afterwards.
+
+## D40 — No new language support without a compelling case put to the product owner first
+
+**Status:** Accepted · 2026-12-04 · applies to this repository and to
+`maintainability-agent`
+
+**Context.** The product owner's rule for both tools, 2026-12-04: *"not
+interested in new languages added at this time, unless you have a compelling
+case"*. Each language this tool reads carries a floor scanner, its coverage
+check (D12, D35), calibration, and the adapters and fixtures that hold them
+honest. Breadth added before depth is earned is cost without a measured
+return, which is also what D39 refuses.
+
+**Decision.** No new language support is added to secure-code-agent or
+maintainability-agent unless a compelling case is put to the product owner
+first and accepted. The case names the users or repositories it serves and
+the evidence, in the terms of D39: a real miss it catches, a false result it
+removes, or a user cost it cuts.
+
+**Not affected:** defect work in a language already supported, and the depth
+of an existing language's coverage.
+
+**Rejected: adding a language because a scanner for it is available.** That
+a tool exists is not a case for it; the cost lands on every release after.

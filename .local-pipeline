@@ -1,3 +1,5 @@
 # The local pipeline run before every push: what CI's test job runs — lint,
 # formatting, and the whole suite under the coverage floor in pyproject.toml.
-uv run ruff check . && uv run ruff format --check . && uv run pytest -q -p no:cacheprovider
+# `--all-extras`: the attest runs in a clean checkout, where a bare `uv run`
+# installs no `dev` extra and so has no ruff, pytest or pytest-cov.
+uv run --all-extras ruff check . && uv run --all-extras ruff format --check . && uv run --all-extras pytest -q -p no:cacheprovider
