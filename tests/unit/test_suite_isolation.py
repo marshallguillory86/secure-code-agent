@@ -22,18 +22,22 @@ def test_no_git_in_this_suite_reads_developer_configuration() -> None:
         capture_output=True,
         text=True,
         check=False,
+        timeout=30,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout == ""
 
 
 def test_a_fixture_commit_runs_no_inherited_hook(tmp_path: Path) -> None:
-    subprocess.run(["git", "init", str(tmp_path)], check=True, capture_output=True, text=True)
+    subprocess.run(
+        ["git", "init", str(tmp_path)], check=True, capture_output=True, text=True, timeout=30
+    )
     result = subprocess.run(
         ["git", "config", "--show-origin", "--get", "core.hooksPath"],
         cwd=tmp_path,
         capture_output=True,
         text=True,
         check=False,
+        timeout=30,
     )
     assert result.returncode != 0
