@@ -1,6 +1,6 @@
 # Decision register
 
-> Status: **v0.13.4 — 2026-12-04.** The decision register. D1–D40.
+> Status: **v0.13.5 — 2026-12-04.** The decision register. D1–D40.
 
 Product decisions that constrain the code, with the reasoning and the rejected
 alternatives. Modelled on `maintainability-agent`'s register, which exists

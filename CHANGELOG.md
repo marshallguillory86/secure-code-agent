@@ -4,7 +4,11 @@ All notable changes to `secure-code-agent` are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/). Semver pre-1.0 — config
 schema may evolve.
 
-## Unreleased
+## 0.13.5 — 2026-12-04
+
+**Declared findings stop raising code-scanning alerts.** A project's declared
+capabilities were already off its score and off the work order (D28); they
+are now off its Security tab too.
 
 ### Fixed — declared findings no longer reach code scanning (D28)
 
@@ -17,6 +21,21 @@ schema may evolve.
 - `_suppressions` now marks every `declared:` axis, in the same form as the
   test tree, so the code-scanning upload leaves them out. The record keeps
   every result. A declared secret is still uploaded, as on any side axis.
+
+### Docs
+
+- `docs/specs/S1-sarif-suppressions.md`, the repository's first
+  specification: which SARIF results are suppressed and what reaches code
+  scanning.
+- D39: a new feature states its material improvement, with evidence, before
+  it is built. D40: no new language support without a compelling case put to
+  the product owner first. The register's table lists D36 to D38, which it
+  had left out.
+
+### Project
+
+- The local pipeline installs the `dev` extra in its clean checkout; a bare
+  `uv run` there had no ruff or pytest, so it could not run.
 
 ## 0.13.4 — 2026-10-31
 
