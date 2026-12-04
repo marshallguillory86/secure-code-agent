@@ -1,6 +1,6 @@
 # Decision register
 
-> Status: **v0.13.4 — 2026-12-04.** The decision register. D1–D39.
+> Status: **v0.13.4 — 2026-12-04.** The decision register. D1–D40.
 
 Product decisions that constrain the code, with the reasoning and the rejected
 alternatives. Modelled on `maintainability-agent`'s register, which exists
@@ -52,6 +52,7 @@ architecture belongs in [`architecture.md`](architecture.md); intent belongs in
 | D37 | A pull request runs each test once; the Python matrix runs on release tags | 2026-10-31 | Accepted |
 | D38 | A release starts from a version bump on main, publishes on approval, then tags | 2026-10-31 | Accepted |
 | D39 | A new feature states its material improvement, with evidence, before it is built | 2026-12-04 | Accepted |
+| D40 | No new language support without a compelling case put to the product owner first | 2026-12-04 | Accepted |
 
 ---
 
@@ -2532,3 +2533,27 @@ promises; it needs no case beyond the defect itself.
 **Rejected: judging the improvement after the feature ships.** By then the
 cost is paid and the surface is permanent; the point is to decide before the
 work, on evidence, not to justify it afterwards.
+
+## D40 — No new language support without a compelling case put to the product owner first
+
+**Status:** Accepted · 2026-12-04 · applies to this repository and to
+`maintainability-agent`
+
+**Context.** The product owner's rule for both tools, 2026-12-04: *"not
+interested in new languages added at this time, unless you have a compelling
+case"*. Each language this tool reads carries a floor scanner, its coverage
+check (D12, D35), calibration, and the adapters and fixtures that hold them
+honest. Breadth added before depth is earned is cost without a measured
+return, which is also what D39 refuses.
+
+**Decision.** No new language support is added to secure-code-agent or
+maintainability-agent unless a compelling case is put to the product owner
+first and accepted. The case names the users or repositories it serves and
+the evidence, in the terms of D39: a real miss it catches, a false result it
+removes, or a user cost it cuts.
+
+**Not affected:** defect work in a language already supported, and the depth
+of an existing language's coverage.
+
+**Rejected: adding a language because a scanner for it is available.** That
+a tool exists is not a case for it; the cost lands on every release after.

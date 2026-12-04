@@ -48,11 +48,12 @@
 <li><a href="#d37-a-pull-request-runs-each-test-once-the-python-matrix-runs-on-release-tags">D37 — A pull request runs each test once; the Python matrix runs on release tags</a></li>
 <li><a href="#d38-a-release-starts-from-a-version-bump-on-main-publishes-on-approval-then-tags">D38 — A release starts from a version bump on main, publishes on approval, then tags</a></li>
 <li><a href="#d39-a-new-feature-states-its-material-improvement-with-evidence-before-it-is-built">D39 — A new feature states its material improvement, with evidence, before it is built</a></li>
+<li><a href="#d40-no-new-language-support-without-a-compelling-case-put-to-the-product-owner-first">D40 — No new language support without a compelling case put to the product owner first</a></li>
 </ul>
 </div>
 </aside>
 <main><div class="meta">Decisions and architecture</div><h1>Decision register</h1><blockquote>
-<p>Status: <strong>v0.13.4 — 2026-12-04.</strong> The decision register. D1–D39.</p>
+<p>Status: <strong>v0.13.4 — 2026-12-04.</strong> The decision register. D1–D40.</p>
 </blockquote>
 <p>Product decisions that constrain the code, with the reasoning and the rejected
 alternatives. Modelled on <code>maintainability-agent</code>'s register, which exists
@@ -302,6 +303,12 @@ architecture belongs in <a href="docs-architecture.html"><code>architecture.md</
 <tr>
 <td>D39</td>
 <td>A new feature states its material improvement, with evidence, before it is built</td>
+<td>2026-12-04</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>D40</td>
+<td>No new language support without a compelling case put to the product owner first</td>
 <td>2026-12-04</td>
 <td>Accepted</td>
 </tr>
@@ -2627,5 +2634,23 @@ promises; it needs no case beyond the defect itself.</p>
 <p><strong>Rejected: judging the improvement after the feature ships.</strong> By then the
 cost is paid and the surface is permanent; the point is to decide before the
 work, on evidence, not to justify it afterwards.</p>
+<h2 id="d40-no-new-language-support-without-a-compelling-case-put-to-the-product-owner-first">D40 — No new language support without a compelling case put to the product owner first</h2>
+<p><strong>Status:</strong> Accepted · 2026-12-04 · applies to this repository and to
+<code>maintainability-agent</code></p>
+<p><strong>Context.</strong> The product owner's rule for both tools, 2026-12-04: <em>"not
+interested in new languages added at this time, unless you have a compelling
+case"</em>. Each language this tool reads carries a floor scanner, its coverage
+check (D12, D35), calibration, and the adapters and fixtures that hold them
+honest. Breadth added before depth is earned is cost without a measured
+return, which is also what D39 refuses.</p>
+<p><strong>Decision.</strong> No new language support is added to secure-code-agent or
+maintainability-agent unless a compelling case is put to the product owner
+first and accepted. The case names the users or repositories it serves and
+the evidence, in the terms of D39: a real miss it catches, a false result it
+removes, or a user cost it cuts.</p>
+<p><strong>Not affected:</strong> defect work in a language already supported, and the depth
+of an existing language's coverage.</p>
+<p><strong>Rejected: adding a language because a scanner for it is available.</strong> That
+a tool exists is not a case for it; the cost lands on every release after.</p>
 <footer>Rendered from <code>docs/decisions.md</code> in the secure-code-agent repository. The markdown is the source of truth.</footer>
 </main></div></body></html>
