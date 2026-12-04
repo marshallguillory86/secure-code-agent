@@ -2,6 +2,11 @@
 
 Without session-wide Git environment isolation, global hooks can run inside
 fixture commits and make otherwise unrelated tests fail.
+
+Covers existing behaviour: the fix is `tests/conftest.py`, and
+`tools/prove_falsifiers.py` carries this change's `tests/` to the base with
+these tests, so the fixture cannot be removed there. Both were watched
+failing locally before the fixture was written (2 failed).
 """
 
 from __future__ import annotations

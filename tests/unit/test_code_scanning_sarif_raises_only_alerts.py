@@ -179,6 +179,8 @@ def test_a_declared_axis_is_suppressed_and_omitted_from_code_scanning(capability
 
 
 def test_a_declared_axis_secret_the_gate_fails_on_is_uploaded():
+    """Covers existing behaviour: `emit` already uploads a gated category from any
+    axis; this holds it for declared axes now that they are suppressed."""
     axis = AXIS_PREFIX + next(iter(CAPABILITY_RULES))
     secret = _finding("declared_fixture_key", category=Category.SECRETS)
 
