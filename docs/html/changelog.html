@@ -5,7 +5,8 @@
 <div class="top"><div class="top-inner"><a class="brand" href="index.html">secure-code-agent docs</a><nav><a href="index.html#start-here">Start here</a><a href="index.html#product-and-intent">Product and intent</a><a href="index.html#security-and-standards">Security and standards</a><a href="index.html#scoring-and-calibration">Scoring and calibration</a><a href="index.html#decisions-and-architecture">Decisions and architecture</a><a href="index.html#work-orders-and-remediation">Work orders and remediation</a><a href="index.html#history">History</a><a href="index.html#agent-instructions">Agent instructions</a><a href="index.html#reference">Reference</a></nav></div></div>
 <div class="layout"><aside><p class="label">On this page</p><div class="toc">
 <ul>
-<li><a href="#0135-2026-12-04">0.13.5 — 2026-12-04</a><ul>
+<li><a href="#0136-2026-12-04">0.13.6 — 2026-12-04</a><ul>
+<li><a href="#fixed-semgreps-empty-output-failure-kept-its-diagnosis">Fixed — semgrep's empty-output failure kept its diagnosis</a></li>
 <li><a href="#fixed-declared-findings-no-longer-reach-code-scanning-d28">Fixed — declared findings no longer reach code scanning (D28)</a></li>
 <li><a href="#docs">Docs</a></li>
 <li><a href="#project">Project</a></li>
@@ -201,7 +202,19 @@
 <main><div class="meta">History</div><h1>Changelog</h1><p>All notable changes to <code>secure-code-agent</code> are documented here. Format follows
 <a href="https://keepachangelog.com/">Keep a Changelog</a>. Semver pre-1.0 — config
 schema may evolve.</p>
-<h2 id="0135-2026-12-04">0.13.5 — 2026-12-04</h2>
+<h2 id="0136-2026-12-04">0.13.6 — 2026-12-04</h2>
+<p><strong>A semgrep run that writes no SARIF says why.</strong></p>
+<h3 id="fixed-semgreps-empty-output-failure-kept-its-diagnosis">Fixed — semgrep's empty-output failure kept its diagnosis</h3>
+<ul>
+<li>Defect, reported from <code>maintainability-agent</code>'s CI: every main run failed
+  with <code>semgrep emitted no SARIF output</code> and nothing else (SCA 0.13.3), so the
+  cause could not be seen. The same arguments write SARIF on macOS; the
+  failure is specific to that Linux environment.</li>
+<li>When semgrep exits 0 or 1 without writing its <code>--output</code> file, the reason
+  now carries the exit code and the tail of its stderr, as the trivy adapter's
+  equivalent branch already did. The tail, because semgrep prints progress
+  first and its error last. A silent tool still gets a non-blank reason.</li>
+</ul>
 <p><strong>Declared findings stop raising code-scanning alerts.</strong> A project's declared
 capabilities were already off its score and off the work order (D28); they
 are now off its Security tab too.</p>

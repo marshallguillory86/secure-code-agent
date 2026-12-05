@@ -4,7 +4,21 @@ All notable changes to `secure-code-agent` are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/). Semver pre-1.0 — config
 schema may evolve.
 
-## 0.13.5 — 2026-12-04
+## 0.13.6 — 2026-12-04
+
+**A semgrep run that writes no SARIF says why.**
+
+### Fixed — semgrep's empty-output failure kept its diagnosis
+
+- Defect, reported from `maintainability-agent`'s CI: every main run failed
+  with `semgrep emitted no SARIF output` and nothing else (SCA 0.13.3), so the
+  cause could not be seen. The same arguments write SARIF on macOS; the
+  failure is specific to that Linux environment.
+- When semgrep exits 0 or 1 without writing its `--output` file, the reason
+  now carries the exit code and the tail of its stderr, as the trivy adapter's
+  equivalent branch already did. The tail, because semgrep prints progress
+  first and its error last. A silent tool still gets a non-blank reason.
+
 
 **Declared findings stop raising code-scanning alerts.** A project's declared
 capabilities were already off its score and off the work order (D28); they
