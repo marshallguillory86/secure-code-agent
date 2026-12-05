@@ -182,7 +182,16 @@ class SemgrepScanner(Scanner):
             if r.returncode not in (0, 1):
                 return self.failed(target, f"semgrep failed: {r.stderr[:300]}")
             if not sarif_path.exists() or sarif_path.stat().st_size == 0:
-                return self.failed(target, "semgrep emitted no SARIF output")
+                # Say what semgrep said. This was the bare message, which
+                # dropped the exit code and stderr: maintainability-agent's
+                # Linux CI failed on every main run with nothing to act on
+                # (the trivy defect, repeated here). The tail, not the head,
+                # because semgrep prints progress first and its error last.
+                detail = (r.stderr or "").strip()
+                reason = f"semgrep emitted no SARIF output (exit {r.returncode})"
+                if detail:
+                    reason += f": {detail[-300:]}"
+                return self.failed(target, reason)
             try:
                 payload = json.loads(sarif_path.read_text(encoding="utf-8"))
             except json.JSONDecodeError as exc:

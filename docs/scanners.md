@@ -1,6 +1,6 @@
 # Scanner integrations
 
-> Status: **v0.13.5 — 2026-10-31.** The scanner floor, its tiers and install routes.
+> Status: **v0.13.6 — 2026-10-31.** The scanner floor, its tiers and install routes.
 
 The agent is an orchestrator — it shells out to each scanner, parses canonical output, and maps to the unified `Finding` schema. We don't reimplement SAST.
 

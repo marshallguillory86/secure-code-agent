@@ -59,22 +59,13 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <div class="top"><div class="top-inner"><a class="brand" href="index.html">secure-code-agent</a>
 <nav><a href="html/index.html">Documentation</a></nav></div></div>
 <main class="single"><div class="meta">Example report: secure-code-agent auditing its own repository</div>
-<h1>secure-code-agent report</h1><p>Generated: 2026-12-04T18:55:56Z  ·  agent v0.13.5</p>
+<h1>secure-code-agent report</h1><p>Generated: 2026-12-05T04:06:04Z  ·  agent v0.13.6</p>
 <h2>Summary</h2>
 <ul>
-<li><strong>Scanner coverage:</strong> FAILED</li>
-<li><strong>49 finding(s), none triaged — a starting position, not a grade</strong><ul>
-<li>The number is in the JSON and the trend. It is not the first thing to say about a repository nobody has triaged yet.</li>
-</ul>
-</li>
-<li><strong>Gate:</strong> ❌ FAIL</li>
-<li><strong>Tripped gates:</strong><ul>
-<li><code>fail_on_severity</code> — 15 finding(s) at severity in ['critical', 'high']</li>
-<li><code>fail_on_new</code> — 49 finding(s), and no baseline exists yet — on a first run everything is new because there is nothing to compare against. Work the order, then re-run with --bump-baseline to accept what is left and gate on regressions from there.</li>
-<li><code>require_scanners</code> — required scanner 'pip_audit' did not complete: failed — pip-audit emitted no JSON for requirements-audit.txt</li>
-</ul>
-</li>
-<li><strong>LOC scanned:</strong> 16,711</li>
+<li><strong>Scanner coverage:</strong> COMPLETE</li>
+<li><strong>Verified grade:</strong> 5.00 / 5.00 — <strong>A+</strong></li>
+<li><strong>Gate:</strong> ✅ PASS</li>
+<li><strong>LOC scanned:</strong> 16,720</li>
 </ul>
 <h2>Categories</h2>
 <div class="table-wrap"><table>
@@ -176,9 +167,9 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 </table></div>
 <h2>Test tree</h2>
 <ul>
-<li><strong>Lines:</strong> 17,120</li>
-<li><strong>Findings:</strong> 2334 — reported, not scored</li>
-<li><strong>By severity:</strong> high: 29, medium: 6, low: 2299</li>
+<li><strong>Lines:</strong> 17,254</li>
+<li><strong>Findings:</strong> 2364 — reported, not scored</li>
+<li><strong>By severity:</strong> high: 29, medium: 6, low: 2329</li>
 <li>Reported, not scored. A project graded on its test fixtures is graded on the wrong thing. Secrets found here are still gated when the configuration names the category, because nothing static separates a live credential from a test certificate.</li>
 </ul>
 <h2>Documentation</h2>
@@ -189,15 +180,14 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 </ul>
 <h2>Dependencies</h2>
 <ul>
-<li><strong>Findings:</strong> 50 — reported and gated, not scored</li>
-<li><strong>By severity:</strong> high: 15, medium: 30, low: 4, informational: 1</li>
+<li><strong>Findings:</strong> 0 — reported and gated, not scored</li>
 <li>Reported and gated, but not scored as code condition. A CVE in a pinned dependency is fixed with a version bump; an injection flaw is fixed with a rewrite. Gates still apply, so a critical runtime CVE still fails a build.</li>
 </ul>
 <h2>Scanners</h2>
 <ul>
-<li>Coverage: <strong>FAILED</strong></li>
+<li>Coverage: <strong>COMPLETE</strong></li>
 <li>Required: builtin_rules, bandit, semgrep, pip_audit, osv_scanner, gitleaks, checkov, trivy, njsscan, rubocop</li>
-<li>Run: bandit, builtin_rules, gitleaks, njsscan, semgrep, checkov, osv_scanner, rubocop, trivy</li>
+<li>Run: bandit, builtin_rules, gitleaks, njsscan, pip_audit, semgrep, checkov, osv_scanner, rubocop, trivy</li>
 <li>Deferred (repository cadence, supplied by SARIF import): scorecard</li>
 </ul>
 <div class="table-wrap"><table>
@@ -221,7 +211,7 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <tr>
 <td><code>builtin_rules</code></td>
 <td><code>completed</code></td>
-<td>builtin/0.13.5</td>
+<td>builtin/0.13.6</td>
 <td><code>—</code></td>
 <td>—</td>
 </tr>
@@ -241,10 +231,10 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 </tr>
 <tr>
 <td><code>pip_audit</code></td>
-<td><code>failed</code></td>
+<td><code>completed</code></td>
 <td>pip-audit 2.10.1</td>
 <td><code>pip-audit</code></td>
-<td>—</td>
+<td>mode=requirements; inputs=requirements-audit.txt; extra_args=--no-deps</td>
 </tr>
 <tr>
 <td><code>semgrep</code></td>
@@ -256,7 +246,7 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <tr>
 <td><code>checkov</code></td>
 <td><code>completed</code></td>
-<td>3.4.14</td>
+<td>3.3.22</td>
 <td><code>checkov</code></td>
 <td>—</td>
 </tr>
@@ -743,216 +733,6 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <blockquote>
 <p>💡 <strong>Fix:</strong> Use SHA-256 or BLAKE2. For password hashing, use Argon2id (via argon2-cffi or passlib).</p>
 </blockquote>
-<h4><code>CVE-2024-23342</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112940</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-115563</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-52869</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-52870</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-59950</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102268</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102266</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102267</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102271</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102272</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102273</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>GHSA-pxh4-856f-4h89</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-126190</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-126191</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> high (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
 <h3>Medium</h3>
 <h4><code>Security/MarshalLoad</code> — Avoid using <code>Marshal.load</code>. 🆕</h4>
 <ul>
@@ -1016,426 +796,6 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 43         file_path=Path(&quot;/tmp/a.py&quot;),
 44         line_start=1,
 </code></pre>
-<h4><code>CVE-2026-55244</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>GHSA-9w56-46f6-3qhx</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112906</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112908</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112909</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112910</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112911</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112914</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112915</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112934</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112935</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112937</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112938</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112939</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-116684</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-116685</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-116686</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-59951</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-114603</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-126360</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-101917</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-101918</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102265</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102269</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102270</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102274</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-102275</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-103001</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-126193</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-132276</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> medium (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
 <h3>Low</h3>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8967,11 +8327,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:187</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:189</code></li>
 </ul>
-<pre><code>186 
-187     assert [r[&quot;ruleId&quot;] for r in _results(upload)] == [&quot;R-declared_fixture_key&quot;]
-188     assert not _results(upload)[0].get(&quot;suppressions&quot;)
+<pre><code>188 
+189     assert [r[&quot;ruleId&quot;] for r in _results(upload)] == [&quot;R-declared_fixture_key&quot;]
+190     assert not _results(upload)[0].get(&quot;suppressions&quot;)
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8979,11 +8339,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:188</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:190</code></li>
 </ul>
-<pre><code>187     assert [r[&quot;ruleId&quot;] for r in _results(upload)] == [&quot;R-declared_fixture_key&quot;]
-188     assert not _results(upload)[0].get(&quot;suppressions&quot;)
-189
+<pre><code>189     assert [r[&quot;ruleId&quot;] for r in _results(upload)] == [&quot;R-declared_fixture_key&quot;]
+190     assert not _results(upload)[0].get(&quot;suppressions&quot;)
+191
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -8991,11 +8351,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:196</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:198</code></li>
 </ul>
-<pre><code>195 
-196     assert len(_results(record)) == len(findings)
-197
+<pre><code>197 
+198     assert len(_results(record)) == len(findings)
+199
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9003,11 +8363,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:206</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:208</code></li>
 </ul>
-<pre><code>205 
-206     assert upload[&quot;version&quot;] == &quot;2.1.0&quot; and _results(upload) == []
-207
+<pre><code>207 
+208     assert upload[&quot;version&quot;] == &quot;2.1.0&quot; and _results(upload) == []
+209
 </code></pre>
 <h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
 <ul>
@@ -9016,29 +8376,29 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
 <li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:229-247</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:231-249</code></li>
 </ul>
-<pre><code>228 
-229     result = subprocess.run(
-230         [
-231             sys.executable,
-232             &quot;-m&quot;,
-233             &quot;secure_code_audit.cli&quot;,
-234             str(tree),
-235             &quot;--only-scanners&quot;,
-236             &quot;bandit&quot;,
-237             &quot;--sarif-output&quot;,
-238             str(record),
-239             &quot;--code-scanning-sarif-output&quot;,
-240             str(upload),
-241         ],
-242         cwd=tmp_path,
-243         check=False,
-244         capture_output=True,
-245         text=True,
-246         timeout=120,
-247     )
-248     assert upload.exists(), result.stdout[-800:] + result.stderr[-800:]
+<pre><code>230 
+231     result = subprocess.run(
+232         [
+233             sys.executable,
+234             &quot;-m&quot;,
+235             &quot;secure_code_audit.cli&quot;,
+236             str(tree),
+237             &quot;--only-scanners&quot;,
+238             &quot;bandit&quot;,
+239             &quot;--sarif-output&quot;,
+240             str(record),
+241             &quot;--code-scanning-sarif-output&quot;,
+242             str(upload),
+243         ],
+244         cwd=tmp_path,
+245         check=False,
+246         capture_output=True,
+247         text=True,
+248         timeout=120,
+249     )
+250     assert upload.exists(), result.stdout[-800:] + result.stderr[-800:]
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9046,35 +8406,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:248</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:250</code></li>
 </ul>
-<pre><code>247     )
-248     assert upload.exists(), result.stdout[-800:] + result.stderr[-800:]
-249
-</code></pre>
-<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (high confidence)</li>
-<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
-<li><strong>Scanner:</strong> <code>bandit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:261</code></li>
-</ul>
-<pre><code>260     kept = located(record)
-261     assert (&quot;B101&quot;, &quot;tests/test_app.py&quot;, True) in kept, kept
-262     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
-</code></pre>
-<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (high confidence)</li>
-<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
-<li><strong>Scanner:</strong> <code>bandit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:262</code></li>
-</ul>
-<pre><code>261     assert (&quot;B101&quot;, &quot;tests/test_app.py&quot;, True) in kept, kept
-262     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
-263     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in kept, kept
+<pre><code>249     )
+250     assert upload.exists(), result.stdout[-800:] + result.stderr[-800:]
+251
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9084,9 +8420,9 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
 <li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:263</code></li>
 </ul>
-<pre><code>262     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
-263     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in kept, kept
-264
+<pre><code>262     kept = located(record)
+263     assert (&quot;B101&quot;, &quot;tests/test_app.py&quot;, True) in kept, kept
+264     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9094,11 +8430,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:266</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:264</code></li>
 </ul>
-<pre><code>265     sent = located(upload)
-266     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in sent, sent
-267     assert not {entry for entry in sent if entry[2] or entry[0] == &quot;B101&quot;}, sent
+<pre><code>263     assert (&quot;B101&quot;, &quot;tests/test_app.py&quot;, True) in kept, kept
+264     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
+265     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in kept, kept
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9106,11 +8442,35 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:267</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:265</code></li>
 </ul>
-<pre><code>266     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in sent, sent
-267     assert not {entry for entry in sent if entry[2] or entry[0] == &quot;B101&quot;}, sent
-268
+<pre><code>264     assert (&quot;B101&quot;, &quot;app.py&quot;, True) in kept, kept
+265     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in kept, kept
+266
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:268</code></li>
+</ul>
+<pre><code>267     sent = located(upload)
+268     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in sent, sent
+269     assert not {entry for entry in sent if entry[2] or entry[0] == &quot;B101&quot;}, sent
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:269</code></li>
+</ul>
+<pre><code>268     assert (&quot;B602&quot;, &quot;app.py&quot;, False) in sent, sent
+269     assert not {entry for entry in sent if entry[2] or entry[0] == &quot;B101&quot;}, sent
+270
 </code></pre>
 <h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
 <ul>
@@ -9119,37 +8479,25 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
 <li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:279-294</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:281-296</code></li>
 </ul>
-<pre><code>278 
-279     subprocess.run(
-280         [
-281             sys.executable,
-282             &quot;-m&quot;,
-283             &quot;secure_code_audit.cli&quot;,
-284             str(tree),
-285             &quot;--config&quot;,
-286             str(config),
-287             &quot;--only-scanners&quot;,
-288             &quot;bandit&quot;,
-289         ],
-290         cwd=tmp_path,
-291         check=False,
-292         capture_output=True,
-293         timeout=120,
-294     )
-295
-</code></pre>
-<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (high confidence)</li>
-<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
-<li><strong>Scanner:</strong> <code>bandit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:296</code></li>
-</ul>
-<pre><code>295 
-296     assert (tree / &quot;alerts.sarif&quot;).exists()
+<pre><code>280 
+281     subprocess.run(
+282         [
+283             sys.executable,
+284             &quot;-m&quot;,
+285             &quot;secure_code_audit.cli&quot;,
+286             str(tree),
+287             &quot;--config&quot;,
+288             str(config),
+289             &quot;--only-scanners&quot;,
+290             &quot;bandit&quot;,
+291         ],
+292         cwd=tmp_path,
+293         check=False,
+294         capture_output=True,
+295         timeout=120,
+296     )
 297
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
@@ -9158,11 +8506,11 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:327</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:298</code></li>
 </ul>
-<pre><code>326     steps = _upload_steps()
-327     assert {name for name, _ in steps} &gt;= {&quot;action.yml&quot;, &quot;ci.yml&quot;}, steps
-328     wrong = [(name, value) for name, value in steps if &quot;code-scanning&quot; not in value]
+<pre><code>297 
+298     assert (tree / &quot;alerts.sarif&quot;).exists()
+299
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9172,9 +8520,9 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
 <li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:329</code></li>
 </ul>
-<pre><code>328     wrong = [(name, value) for name, value in steps if &quot;code-scanning&quot; not in value]
-329     assert not wrong, f&quot;these upload the record, which GitHub turns into alerts wholesale: {wrong}&quot;
-330
+<pre><code>328     steps = _upload_steps()
+329     assert {name for name, _ in steps} &gt;= {&quot;action.yml&quot;, &quot;ci.yml&quot;}, steps
+330     wrong = [(name, value) for name, value in steps if &quot;code-scanning&quot; not in value]
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -9182,10 +8530,22 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
 <li><strong>Scanner:</strong> <code>bandit</code></li>
 <li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
-<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:336</code></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:331</code></li>
 </ul>
-<pre><code>335     name = DEFAULT_OUTPUTS[&quot;code_scanning_sarif_path&quot;]
-336     assert f&quot;**/{name}&quot; in DEFAULT_EXCLUDES
+<pre><code>330     wrong = [(name, value) for name, value in steps if &quot;code-scanning&quot; not in value]
+331     assert not wrong, f&quot;these upload the record, which GitHub turns into alerts wholesale: {wrong}&quot;
+332
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_code_scanning_sarif_raises_only_alerts.py:338</code></li>
+</ul>
+<pre><code>337     name = DEFAULT_OUTPUTS[&quot;code_scanning_sarif_path&quot;]
+338     assert f&quot;**/{name}&quot; in DEFAULT_EXCLUDES
 </code></pre>
 <h4><code>B404</code> — Consider possible security implications associated with the subprocess module. 🆕</h4>
 <ul>
@@ -24431,6 +23791,211 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <pre><code>232     assert &quot;bandit&quot; in document[&quot;coverage&quot;][&quot;scanners_missing&quot;]
 233     assert document[&quot;evidence_reasons&quot;], &quot;a withheld grade must say why&quot;
 </code></pre>
+<h4><code>B404</code> — Consider possible security implications associated with the subprocess module. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
+<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:12</code></li>
+</ul>
+<pre><code>11 from pathlib import Path
+12 from subprocess import CompletedProcess
+13
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:45</code></li>
+</ul>
+<pre><code>44 
+45     assert result.outcome is ScannerOutcome.FAILED
+46     assert &quot;semgrep emitted no SARIF output&quot; in result.reason
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:46</code></li>
+</ul>
+<pre><code>45     assert result.outcome is ScannerOutcome.FAILED
+46     assert &quot;semgrep emitted no SARIF output&quot; in result.reason
+47     assert &quot;(exit 0)&quot; in result.reason
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:47</code></li>
+</ul>
+<pre><code>46     assert &quot;semgrep emitted no SARIF output&quot; in result.reason
+47     assert &quot;(exit 0)&quot; in result.reason
+48     assert result.findings[0].rule_id == &quot;semgrep.tool_error&quot;
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:48</code></li>
+</ul>
+<pre><code>47     assert &quot;(exit 0)&quot; in result.reason
+48     assert result.findings[0].rule_id == &quot;semgrep.tool_error&quot;
+49
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:58</code></li>
+</ul>
+<pre><code>57 
+58     assert result.outcome is ScannerOutcome.FAILED
+59     assert &quot;semgrep emitted no SARIF output&quot; in result.reason
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:59</code></li>
+</ul>
+<pre><code>58     assert result.outcome is ScannerOutcome.FAILED
+59     assert &quot;semgrep emitted no SARIF output&quot; in result.reason
+60     assert &quot;(exit 1)&quot; in result.reason
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:60</code></li>
+</ul>
+<pre><code>59     assert &quot;semgrep emitted no SARIF output&quot; in result.reason
+60     assert &quot;(exit 1)&quot; in result.reason
+61     assert final_error in result.reason
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:61</code></li>
+</ul>
+<pre><code>60     assert &quot;(exit 1)&quot; in result.reason
+61     assert final_error in result.reason
+62     assert result.findings[0].rule_id == &quot;semgrep.tool_error&quot;
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:62</code></li>
+</ul>
+<pre><code>61     assert final_error in result.reason
+62     assert result.findings[0].rule_id == &quot;semgrep.tool_error&quot;
+63
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:70</code></li>
+</ul>
+<pre><code>69 
+70     assert result.outcome is ScannerOutcome.FAILED
+71     assert result.reason and result.reason.strip()
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:71</code></li>
+</ul>
+<pre><code>70     assert result.outcome is ScannerOutcome.FAILED
+71     assert result.reason and result.reason.strip()
+72     assert &quot;SARIF&quot; in result.reason
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:72</code></li>
+</ul>
+<pre><code>71     assert result.reason and result.reason.strip()
+72     assert &quot;SARIF&quot; in result.reason
+73     assert result.findings[0].rule_id == &quot;semgrep.tool_error&quot;
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:73</code></li>
+</ul>
+<pre><code>72     assert &quot;SARIF&quot; in result.reason
+73     assert result.findings[0].rule_id == &quot;semgrep.tool_error&quot;
+74
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:81</code></li>
+</ul>
+<pre><code>80 
+81     assert result.outcome is ScannerOutcome.COMPLETED, result.reason
+82
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:89</code></li>
+</ul>
+<pre><code>88 
+89     assert result.outcome is ScannerOutcome.FAILED
+90     assert &quot;unknown flag&quot; in result.reason
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_semgrep_reports_why_it_produced_nothing.py:90</code></li>
+</ul>
+<pre><code>89     assert result.outcome is ScannerOutcome.FAILED
+90     assert &quot;unknown flag&quot; in result.reason
+91
+</code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> low (high confidence)</li>
@@ -25750,6 +25315,198 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 </ul>
 <pre><code>186 
 187     assert isinstance(result, subprocess.CompletedProcess)
+</code></pre>
+<h4><code>B404</code> — Consider possible security implications associated with the subprocess module. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
+<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:15</code></li>
+</ul>
+<pre><code>14 import os
+15 import subprocess
+16 from pathlib import Path
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:20</code></li>
+</ul>
+<pre><code>19 def test_no_git_in_this_suite_reads_developer_configuration() -&gt; None:
+20     assert os.environ[&quot;GIT_CONFIG_NOSYSTEM&quot;] == &quot;1&quot;
+21     global_config = Path(os.environ[&quot;GIT_CONFIG_GLOBAL&quot;])
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:22</code></li>
+</ul>
+<pre><code>21     global_config = Path(os.environ[&quot;GIT_CONFIG_GLOBAL&quot;])
+22     assert global_config.is_file()
+23     assert global_config.read_bytes() == b&quot;&quot;
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:23</code></li>
+</ul>
+<pre><code>22     assert global_config.is_file()
+23     assert global_config.read_bytes() == b&quot;&quot;
+24
+</code></pre>
+<h4><code>B607</code> — Starting a process with a partial executable path 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
+<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:25-31</code></li>
+</ul>
+<pre><code>24 
+25     result = subprocess.run(
+26         [&quot;git&quot;, &quot;config&quot;, &quot;--global&quot;, &quot;--list&quot;],
+27         capture_output=True,
+28         text=True,
+29         check=False,
+30         timeout=30,
+31     )
+32     assert result.returncode == 0, result.stderr
+</code></pre>
+<h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
+<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:25-31</code></li>
+</ul>
+<pre><code>24 
+25     result = subprocess.run(
+26         [&quot;git&quot;, &quot;config&quot;, &quot;--global&quot;, &quot;--list&quot;],
+27         capture_output=True,
+28         text=True,
+29         check=False,
+30         timeout=30,
+31     )
+32     assert result.returncode == 0, result.stderr
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:32</code></li>
+</ul>
+<pre><code>31     )
+32     assert result.returncode == 0, result.stderr
+33     assert result.stdout == &quot;&quot;
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:33</code></li>
+</ul>
+<pre><code>32     assert result.returncode == 0, result.stderr
+33     assert result.stdout == &quot;&quot;
+34
+</code></pre>
+<h4><code>B607</code> — Starting a process with a partial executable path 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
+<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:37-39</code></li>
+</ul>
+<pre><code>36 def test_a_fixture_commit_runs_no_inherited_hook(tmp_path: Path) -&gt; None:
+37     subprocess.run(
+38         [&quot;git&quot;, &quot;init&quot;, str(tmp_path)], check=True, capture_output=True, text=True, timeout=30
+39     )
+40     result = subprocess.run(
+</code></pre>
+<h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
+<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:37-39</code></li>
+</ul>
+<pre><code>36 def test_a_fixture_commit_runs_no_inherited_hook(tmp_path: Path) -&gt; None:
+37     subprocess.run(
+38         [&quot;git&quot;, &quot;init&quot;, str(tmp_path)], check=True, capture_output=True, text=True, timeout=30
+39     )
+40     result = subprocess.run(
+</code></pre>
+<h4><code>B607</code> — Starting a process with a partial executable path 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
+<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:40-47</code></li>
+</ul>
+<pre><code>39     )
+40     result = subprocess.run(
+41         [&quot;git&quot;, &quot;config&quot;, &quot;--show-origin&quot;, &quot;--get&quot;, &quot;core.hooksPath&quot;],
+42         cwd=tmp_path,
+43         capture_output=True,
+44         text=True,
+45         check=False,
+46         timeout=30,
+47     )
+48     assert result.returncode != 0
+</code></pre>
+<h4><code>B603</code> — subprocess call - check for execution of untrusted input. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78</a> (Top 25)</li>
+<li><strong>OWASP Top 10:</strong> A03:2021-Injection</li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:40-47</code></li>
+</ul>
+<pre><code>39     )
+40     result = subprocess.run(
+41         [&quot;git&quot;, &quot;config&quot;, &quot;--show-origin&quot;, &quot;--get&quot;, &quot;core.hooksPath&quot;],
+42         cwd=tmp_path,
+43         capture_output=True,
+44         text=True,
+45         check=False,
+46         timeout=30,
+47     )
+48     assert result.returncode != 0
+</code></pre>
+<h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
+<ul>
+<li><strong>Severity:</strong> low (high confidence)</li>
+<li><strong>Category:</strong> <code>code_vulnerabilities</code></li>
+<li><strong>Scanner:</strong> <code>bandit</code></li>
+<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/703.html">CWE-703</a></li>
+<li><strong>Location:</strong> <code>tests/unit/test_suite_isolation.py:48</code></li>
+</ul>
+<pre><code>47     )
+48     assert result.returncode != 0
 </code></pre>
 <h4><code>B101</code> — Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. 🆕</h4>
 <ul>
@@ -30085,77 +29842,7 @@ footer{color:var(--muted);font-size:12.5px;margin-top:60px;padding-top:16px;bord
 <pre><code>154     assert len(order.split(&quot;\n&quot;)) &gt; 40, &quot;the work order is suspiciously empty&quot;
 155     assert &quot;§FIX&quot; in order
 </code></pre>
-<h4><code>CVE-2026-112907</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112912</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112913</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
-<h4><code>CVE-2026-112941</code> — Trivy finding (vuln / misconfig / secret). 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> low (medium confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>trivy</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>uv.lock:1</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Trivy routes vuln/misconfig/secret into different categories — see the finding's category field for the specific guidance.</p>
-</blockquote>
 <h3>Informational</h3>
-<h4><code>pip_audit.tool_error</code> — Known-vulnerable dependency in pinned set. 🆕</h4>
-<ul>
-<li><strong>Severity:</strong> informational (high confidence)</li>
-<li><strong>Category:</strong> <code>dependencies</code></li>
-<li><strong>Scanner:</strong> <code>pip_audit</code></li>
-<li><strong>CWE:</strong> <a href="https://cwe.mitre.org/data/definitions/1104.html">CWE-1104</a></li>
-<li><strong>OWASP Top 10:</strong> A06:2021-Vulnerable and Outdated Components</li>
-<li><strong>OWASP ASVS:</strong> <code>V14.2.1</code></li>
-<li><strong>NIST SSDF:</strong> <code>PW.4.4</code></li>
-<li><strong>Location:</strong> <code>.:0</code></li>
-</ul>
-<blockquote>
-<p>💡 <strong>Fix:</strong> Bump to the fixed version per the advisory. If no fix exists, document the residual risk in <code>.scignore.yaml</code> with an expires date.</p>
-</blockquote>
 <h4><code>suppressions.unused.gitleaks.curl-auth-user</code> — Suppression with no subject. 🆕</h4>
 <ul>
 <li><strong>Severity:</strong> informational (high confidence)</li>
