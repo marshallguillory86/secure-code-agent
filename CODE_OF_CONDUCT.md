@@ -1,11 +1,11 @@
 # Contributor Covenant Code of Conduct
 
-This project adopts the [Contributor Covenant](https://www.contributor-covenant.org/),
+This repository adopts the [Contributor Covenant](https://www.contributor-covenant.org/),
 version 2.1.
 
 ## Our Pledge
 
-We as contributors and maintainers pledge to make participation in our project
+We as contributors and maintainers pledge to make participation in our work
 and community a harassment-free experience for everyone.
 
 ## Our Standards
@@ -14,7 +14,7 @@ Examples of behavior that contributes to a positive environment:
 
 - being respectful of differing viewpoints and experiences
 - giving and gracefully accepting constructive feedback
-- focusing on what is best for the project and community
+- focusing on what is best for the product and community
 
 Examples of unacceptable behavior:
 
@@ -24,7 +24,7 @@ Examples of unacceptable behavior:
 
 ## Enforcement
 
-Instances of unacceptable behavior may be reported privately to the project
+Instances of unacceptable behavior may be reported privately to the
 maintainer through a
 [private advisory](https://github.com/marshallguillory86/secure-code-agent/security/advisories/new),
 the same confidential route [SECURITY.md](SECURITY.md) describes. All

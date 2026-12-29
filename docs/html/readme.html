@@ -475,7 +475,7 @@ for repositories whose <code>pyproject.toml</code> is their authoritative audit 
 <p>Wildcard rule (<code>rule_id: "*"</code>) requires a <code>file</code> or <code>paths</code> scope — you cannot disable a rule globally.</p>
 <h2 id="extending-the-standards-mapping">Extending the standards mapping</h2>
 <p>The shipped mapping table lives in <code>data/standards.yaml</code> and covers the rules
-this project curates. Semgrep alone publishes thousands, so point
+this tool curates. Semgrep alone publishes thousands, so point
 <code>standards_overlay</code> at your own file to map or correct a rule without waiting
 for a release:</p>
 <pre><code class="language-json">{ &quot;standards_overlay&quot;: &quot;security/standards-overlay.yaml&quot; }

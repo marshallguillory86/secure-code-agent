@@ -17,7 +17,7 @@ presentation can use the other.
 - **Terminal output** is plain text with no colour codes, so it reads the same
   in a screen reader, a braille display or a log file. Colour codes that a
   scanner prints are stripped before they reach the report.
-- **The project site** (the landing page and the example report) declares its
+- **The product site** (the landing page and the example report) declares its
   language (`lang="en"`) and loads no script or stylesheet from elsewhere; its
   data sits in HTML tables with header cells.
 - **Language:** reports are in English. The README has short machine-translated

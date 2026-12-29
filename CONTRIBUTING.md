@@ -4,7 +4,7 @@ Thanks for considering a contribution. Read this first.
 
 ## Scope
 
-This project is an **orchestrator + scoring + remediation-prompt layer**.
+This tool is an **orchestrator + scoring + remediation-prompt layer**.
 It is NOT a SAST engine. PRs that propose:
 
 - writing a new AST analyzer in Python
@@ -67,7 +67,7 @@ replaced by three criteria keyed to **mechanism** rather than licence name.
    linking, vendoring or bundling. Separate processes exchanging arguments and
    JSON are separate programs, and running `hadolint` no more makes this tool
    GPL than running `git` does. **Linking, vendoring or bundling still requires
-   a permissive licence** — and if this project ever ships an image with
+   a permissive licence** — and if this tool ever ships an image with
    scanners baked in, that image carries their obligations.
 2. **AGPL tools are optional and off by default.** Not a legal judgement:
    AGPL §13 can create a source-offer obligation for anyone running this as a
