@@ -421,7 +421,7 @@ Wildcard rule (`rule_id: "*"`) requires a `file` or `paths` scope — you cannot
 ## Extending the standards mapping
 
 The shipped mapping table lives in `data/standards.yaml` and covers the rules
-this project curates. Semgrep alone publishes thousands, so point
+this tool curates. Semgrep alone publishes thousands, so point
 `standards_overlay` at your own file to map or correct a rule without waiting
 for a release:
 
